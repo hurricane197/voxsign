@@ -22,6 +22,63 @@ async function fetchAsset(path) {
   return response;
 }
 
+function refineAvatarAppearance(vrm) {
+  const materials = new Set();
+  vrm.scene.traverse((object) => {
+    if (!object.isMesh) return;
+    const objectMaterials = Array.isArray(object.material) ? object.material : [object.material];
+    objectMaterials.forEach((material) => materials.add(material));
+
+    const isLongHair = objectMaterials.some((material) => material?.name === 'Hair_00_HAIR');
+    if (!isLongHair) return;
+    const position = object.geometry.attributes.position;
+    for (let index = 0; index < position.count; index += 1) {
+      const x = position.getX(index);
+      const y = position.getY(index);
+      const z = position.getZ(index);
+      if (y >= 1.35 || Math.abs(z) < 0.015) continue;
+      const lowerWeight = THREE.MathUtils.clamp((1.35 - y) / 0.3, 0, 1);
+      if (z > 0) {
+        const frontWeight = THREE.MathUtils.clamp(z / 0.075, 0.2, 1);
+        const clearance = 0.075 * lowerWeight * frontWeight;
+        position.setXYZ(index, x + Math.sign(x) * clearance * 0.18, y, z + clearance);
+      } else if (z < -0.05) {
+        position.setZ(index, z - 0.05 * lowerWeight);
+      }
+    }
+    position.needsUpdate = true;
+    object.geometry.computeBoundingBox();
+    object.geometry.computeBoundingSphere();
+  });
+
+  for (const material of materials) {
+    if (!material) continue;
+    const name = material.name ?? '';
+    if (name.includes('SKIN')) {
+      material.color?.set(name.startsWith('Face_') ? '#f6cdb4' : '#efbea1');
+      material.shadeColor?.set('#b97864');
+      material.shadingToonyFactor = 0.28;
+      material.shadingShiftFactor = 0.08;
+    } else if (name.startsWith('Tops_')) {
+      material.color?.set('#6382aa');
+      material.shadeColor?.set('#263c5d');
+      material.shadingToonyFactor = 0.38;
+    } else if (name.startsWith('Bottoms_')) {
+      material.color?.set('#2d3c55');
+      material.shadeColor?.set('#151e30');
+      material.shadingToonyFactor = 0.42;
+    } else if (name.startsWith('Shoes_')) {
+      material.color?.set('#202b3b');
+      material.shadeColor?.set('#101620');
+    } else if (name.includes('HAIR')) {
+      material.shadeColor?.set('#443233');
+      material.shadingToonyFactor = 0.35;
+    }
+    if ('giEqualizationFactor' in material) material.giEqualizationFactor = 0.3;
+    material.needsUpdate = true;
+  }
+}
+
 const BONE_PARENTS = {
   leftUpperArm: 'leftShoulder',
   leftLowerArm: 'leftUpperArm',
@@ -449,6 +506,8 @@ const DigitalHuman = forwardRef(function DigitalHuman({
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.95;
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
@@ -462,14 +521,14 @@ const DigitalHuman = forwardRef(function DigitalHuman({
     controls.maxDistance = 5;
     controls.target.set(0, 1.25, 0);
 
-    scene.add(new THREE.HemisphereLight(0xc9dcff, 0x17233b, 1.8));
-    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    scene.add(new THREE.HemisphereLight(0xe5eeff, 0x3c2d2a, 1.1));
+    const key = new THREE.DirectionalLight(0xfff1e8, 1.8);
     key.position.set(2, 3, 3);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x6ea8fe, 2.1);
+    const rim = new THREE.DirectionalLight(0x6ea8fe, 1.1);
     rim.position.set(-2, 1.8, -2);
     scene.add(rim);
-    const fill = new THREE.DirectionalLight(0x9b8cff, 0.8);
+    const fill = new THREE.DirectionalLight(0x9b8cff, 0.45);
     fill.position.set(2, 1, -1);
     scene.add(fill);
 
@@ -552,6 +611,7 @@ const DigitalHuman = forwardRef(function DigitalHuman({
       } catch {
         // VRM 1.0 无需旋转。
       }
+      refineAvatarAppearance(vrm);
       VRMUtils.removeUnnecessaryVertices(gltf.scene);
       scene.add(vrm.scene);
       sceneState.vrm = vrm;
