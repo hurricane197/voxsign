@@ -1,6 +1,6 @@
 {
   "milestone": "M4 语音接入：端到端自检（任务 4.2 / 4.3）",
-  "generated": "2026-12-25T11:16:43",
+  "generated": "2026-12-25T11:44:13",
   "passed": true,
   "budget_ms": {
     "asr_ms": 400,
@@ -502,9 +502,9 @@
       "info": {
         "stages_max_ms": {
           "asr_ms": 360.0,
-          "gloss_ms": 0.094,
+          "gloss_ms": 0.077,
           "lookup_ms": 0.003,
-          "total_ms": 560.049
+          "total_ms": 560.061
         },
         "budget_ms": {
           "asr_ms": 400,
@@ -516,7 +516,7 @@
         "slow_case": {
           "mode": "subtitle_only",
           "reason": "asr_slow(3500ms)",
-          "total_ms": 3700.066
+          "total_ms": 3700.299
         }
       }
     },
@@ -572,7 +572,7 @@
               "讲",
               "什么"
             ],
-            "total_ms": 520.127
+            "total_ms": 520.05
           },
           {
             "id": "U2",
@@ -592,7 +592,7 @@
               "作业",
               "多"
             ],
-            "total_ms": 500.062
+            "total_ms": 500.072
           },
           {
             "id": "U4",
@@ -602,7 +602,7 @@
               "知道",
               "函数"
             ],
-            "total_ms": 490.058
+            "total_ms": 490.055
           },
           {
             "id": "U5",
@@ -614,7 +614,7 @@
               "我",
               "不懂"
             ],
-            "total_ms": 560.059
+            "total_ms": 560.078
           },
           {
             "id": "U6",
@@ -625,7 +625,7 @@
               "可以",
               "上课"
             ],
-            "total_ms": 530.077
+            "total_ms": 530.053
           },
           {
             "id": "U7",
@@ -646,7 +646,7 @@
               "电流",
               "大"
             ],
-            "total_ms": 500.048
+            "total_ms": 500.052
           },
           {
             "id": "U9",
@@ -656,7 +656,7 @@
               "讲",
               "定理"
             ],
-            "total_ms": 520.059
+            "total_ms": 520.077
           },
           {
             "id": "U10",
@@ -667,7 +667,7 @@
               "分子",
               "原子"
             ],
-            "total_ms": 530.055
+            "total_ms": 530.058
           }
         ],
         "end_summary": {
@@ -675,7 +675,7 @@
           "signed": 9,
           "subtitle_only": 1,
           "cached": 1,
-          "max_total_ms": 560.059,
+          "max_total_ms": 560.078,
           "all_within_budget": true,
           "words_missing_from_library": [],
           "cache": {

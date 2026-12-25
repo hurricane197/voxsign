@@ -411,7 +411,12 @@ def _hand_axes(yaw_deg, pitch_deg, roll_deg):
     return tuple(y), tuple(z)
 
 
-def _over(spot, yaw, pitch, roll, shape, dz=0.0):
+# 双手词：两只手腕各留在本侧，与身体中线至少隔这么远（手腕宽约 8cm；取 12cm 时五指张开的词指尖仍会相碰）。
+# 不隔的话，落点在中线附近的 spot（center/high/low）镜像后两手会叠在一起、小臂交叉成 X。
+BOTH_HAND_GAP = 0.15
+
+
+def _over(spot, yaw, pitch, roll, shape, dz=0.0, min_abs_x=None):
     """一只**右手**在指定位置/朝向下的一帧覆盖项（供 P() 使用）。
 
     M-手势修复：朝向不再按**世界系**挑（世界系角与肘位无关，量出来腕锥 90°+、
@@ -427,6 +432,10 @@ def _over(spot, yaw, pitch, roll, shape, dz=0.0):
     掌心朝向在本骨架上本来就做不出来。
     """
     wrist0 = np.asarray(SPOTS[spot], dtype=float) + np.array([0.0, 0.0, float(dz)])
+    if min_abs_x is not None:
+        # 右手在 x<0 一侧：越过（或贴近）中线的落点推回本侧
+        wrist0 = wrist0.copy()
+        wrist0[0] = -max(abs(float(wrist0[0])), float(min_abs_x))
     shoulder = np.array([-0.18, 1.42, 0.00])
     elbow_seed = (shoulder + wrist0) / 2 + np.array([-0.16, -0.08, 0.10])
     elbow, wrist = _natural_arm("R", tuple(shoulder), tuple(elbow_seed), tuple(wrist0))
@@ -467,6 +476,11 @@ def _mirror(over):
     if over.get("arm"):
         out["arm"] = over["arm"]
     return out
+
+
+def _gap(plan):
+    """双手词的两手最小中线距离；单手词不限。"""
+    return BOTH_HAND_GAP if plan["hand"] == "both" else None
 
 
 def _movement_specs(movement, yaw, pitch, roll, spot):
@@ -515,7 +529,7 @@ def _anatomy_ok(plan, margin_deg=5.0):
     for _t, yaw, pitch, roll, spot, dz in _movement_specs(
         plan["movement"], plan["yaw"], plan["pitch"], plan["roll"], plan["spot"]
     ):
-        over = _over(spot, yaw, pitch, roll, plan["shape"], dz)
+        over = _over(spot, yaw, pitch, roll, plan["shape"], dz, _gap(plan))
         if plan["hand"] == "left":
             over = _mirror(over)
         side = "L" if plan["hand"] == "left" else "R"
@@ -642,7 +656,7 @@ def procedural_frames(plan, duration=1.9):
     for t, yaw, pitch, roll, spot, dz in _movement_specs(
         plan["movement"], plan["yaw"], plan["pitch"], plan["roll"], plan["spot"]
     ):
-        over = _over(spot, yaw, pitch, roll, plan["shape"], dz)
+        over = _over(spot, yaw, pitch, roll, plan["shape"], dz, _gap(plan))
         right = over if plan["hand"] in ("right", "both") else None
         left = _mirror(over) if plan["hand"] in ("left", "both") else None
         frames.append(P(start + span * t, right=right, left=left))

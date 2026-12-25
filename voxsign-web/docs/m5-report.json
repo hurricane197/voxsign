@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:18:27.847Z",
+  "generated_at": "2026-12-25T03:44:35.675Z",
   "base": "http://localhost:5186/",
   "ws": "ws://127.0.0.1:8020/ws/session",
   "problems": [],
@@ -104,7 +104,7 @@
         "fingers": "D L X M5",
         "gesture": "右手食指先点一下，再沿左掌心向右上划一条线（后台验收用）",
         "source": "override",
-        "updated_at": "2026-12-25T11:18:34",
+        "updated_at": "2026-12-25T11:44:43",
         "in_library": true,
         "clip": {
           "word": "定理",
@@ -142,7 +142,7 @@
     "missing_clip": [],
     "index": "/Users/yuhan/Documents/CatPaw/voxsign/voxsign-web/public/motions/index.json",
     "doc": "/Users/yuhan/Documents/CatPaw/voxsign/docs/学科术语手语打法约定表.md",
-    "rebuilt_at": "2026-12-25T11:18:34"
+    "rebuilt_at": "2026-12-25T11:44:43"
   },
   "admin_reset": {
     "term": {
@@ -252,6 +252,17 @@
     "runs": [
       {
         "passed": true,
+        "durationMs": 16,
+        "steps": [
+          "S1ok",
+          "S2ok",
+          "S3ok",
+          "S4ok",
+          "S5ok"
+        ]
+      },
+      {
+        "passed": true,
         "durationMs": 15,
         "steps": [
           "S1ok",
@@ -263,18 +274,7 @@
       },
       {
         "passed": true,
-        "durationMs": 13,
-        "steps": [
-          "S1ok",
-          "S2ok",
-          "S3ok",
-          "S4ok",
-          "S5ok"
-        ]
-      },
-      {
-        "passed": true,
-        "durationMs": 12,
+        "durationMs": 15,
         "steps": [
           "S1ok",
           "S2ok",
@@ -300,7 +300,7 @@
         "上课"
       ],
       "words": 3,
-      "at": "2026-12-25T03:18:35.020Z"
+      "at": "2026-12-25T03:44:44.603Z"
     },
     "log": [
       {

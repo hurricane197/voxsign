@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:18:11.666Z",
+  "generated_at": "2026-12-25T03:44:18.894Z",
   "url": "http://localhost:5184/",
   "step_seconds": 0.016666666666666666,
   "problems": [],
@@ -27,20 +27,20 @@
       "不懂",
       "为什么"
     ],
-    "total": 8.195,
+    "total": 8.133,
     "crossFade": 0.2,
     "segments": [
       {
         "word": "一起",
         "start": 0,
-        "body": 1.122,
-        "tail": 0.726,
+        "body": 1.123,
+        "tail": 0.727,
         "fadeIn": 0,
         "in": 0
       },
       {
         "word": "老师",
-        "start": 0.822,
+        "start": 0.823,
         "body": 1.481,
         "tail": 0.635,
         "fadeIn": 0.3,
@@ -48,7 +48,7 @@
       },
       {
         "word": "今天",
-        "start": 2.003,
+        "start": 2.004,
         "body": 1.046,
         "tail": 0.663,
         "fadeIn": 0.3,
@@ -56,7 +56,7 @@
       },
       {
         "word": "上课",
-        "start": 2.749,
+        "start": 2.75,
         "body": 0.946,
         "tail": 0.489,
         "fadeIn": 0.3,
@@ -64,15 +64,15 @@
       },
       {
         "word": "说",
-        "start": 3.395,
-        "body": 0.969,
-        "tail": 0.535,
+        "start": 3.396,
+        "body": 0.902,
+        "tail": 0.501,
         "fadeIn": 0.3,
         "in": 0.2
       },
       {
         "word": "问题",
-        "start": 4.064,
+        "start": 3.998,
         "body": 1.533,
         "tail": 0.627,
         "fadeIn": 0.3,
@@ -80,7 +80,7 @@
       },
       {
         "word": "答案",
-        "start": 5.338,
+        "start": 5.273,
         "body": 0.517,
         "tail": 0.646,
         "fadeIn": 0.258,
@@ -88,7 +88,7 @@
       },
       {
         "word": "我",
-        "start": 5.597,
+        "start": 5.531,
         "body": 1.068,
         "tail": 0.615,
         "fadeIn": 0.258,
@@ -96,7 +96,7 @@
       },
       {
         "word": "不懂",
-        "start": 6.365,
+        "start": 6.299,
         "body": 0.885,
         "tail": 0.689,
         "fadeIn": 0.3,
@@ -104,11 +104,11 @@
       },
       {
         "word": "为什么",
-        "start": 6.95,
-        "body": 1.208,
+        "start": 6.885,
+        "body": 1.211,
         "tail": 0.037,
         "fadeIn": 0.3,
-        "in": 0.268
+        "in": 0.269
       }
     ]
   },
@@ -117,8 +117,8 @@
       "word": "一起",
       "enter_mid": false,
       "cut_return": true,
-      "in_deg": 1.9,
-      "out_deg": 67.7
+      "in_deg": 2.1,
+      "out_deg": 77.5
     },
     {
       "word": "老师",
@@ -138,15 +138,15 @@
       "word": "上课",
       "enter_mid": true,
       "cut_return": true,
-      "in_deg": 29.6,
-      "out_deg": 85.4
+      "in_deg": 32.4,
+      "out_deg": 92.3
     },
     {
       "word": "说",
       "enter_mid": true,
       "cut_return": true,
-      "in_deg": 21,
-      "out_deg": 48.7
+      "in_deg": 27.4,
+      "out_deg": 95.3
     },
     {
       "word": "问题",
@@ -180,18 +180,18 @@
       "word": "为什么",
       "enter_mid": true,
       "cut_return": false,
-      "in_deg": 29,
+      "in_deg": 31.1,
       "out_deg": 3.5
     }
   ],
   "seam_mid": [
     {
       "seam": "一起→老师",
-      "deg": 67.1
+      "deg": 72.2
     },
     {
       "seam": "老师→今天",
-      "deg": 80.9
+      "deg": 81
     },
     {
       "seam": "今天→上课",
@@ -199,11 +199,11 @@
     },
     {
       "seam": "上课→说",
-      "deg": 60.4
+      "deg": 89.2
     },
     {
       "seam": "说→问题",
-      "deg": 43.3
+      "deg": 81.4
     },
     {
       "seam": "问题→答案",
@@ -219,28 +219,28 @@
     },
     {
       "seam": "不懂→为什么",
-      "deg": 77.2
+      "deg": 78.5
     }
   ],
   "rate_control": {
-    "slow_total": 15.319,
-    "normal_total": 8.195,
-    "fast_total": 4.39,
+    "slow_total": 15.215,
+    "normal_total": 8.133,
+    "fast_total": 4.382,
     "scaled": {
-      "slow": 10.811,
-      "normal": 10.811,
-      "fast": 10.811
+      "slow": 10.749,
+      "normal": 10.749,
+      "fast": 10.749
     }
   },
   "continuity": {
-    "samples": 492,
+    "samples": 488,
     "worst_step_deg": {
       "deg": 7.6,
-      "at": 5.48,
+      "at": 5.42,
       "bone": "rightLowerArm",
       "seam": true
     },
-    "baseline_deg": 5.2,
+    "baseline_deg": 5.6,
     "step_limit_deg": 10,
     "seam_step_limit_deg": 16,
     "seam_spans": [
@@ -257,43 +257,43 @@
         3.07
       ],
       [
-        3.37,
-        3.71
+        3.38,
+        3.72
       ],
       [
-        4.04,
-        4.38
+        3.98,
+        4.32
       ],
       [
-        5.32,
-        5.62
+        5.25,
+        5.55
       ],
       [
-        5.58,
-        5.87
+        5.51,
+        5.81
       ],
       [
-        6.35,
-        6.69
+        6.28,
+        6.62
       ],
       [
-        6.93,
-        7.27
+        6.86,
+        7.2
       ]
     ],
-    "returns_to_rest_deg": 3.5,
+    "returns_to_rest_deg": 3.7,
     "baseline_by_word": {
-      "max_deg": 5.159065106422522,
-      "一起": 3.7,
+      "max_deg": 5.552347597399448,
+      "一起": 4,
       "老师": 4.6,
       "今天": 4.4,
-      "上课": 4.4,
-      "说": 3,
+      "上课": 4.6,
+      "说": 4.5,
       "问题": 4.3,
       "答案": 4.8,
       "我": 4.4,
       "不懂": 4.6,
-      "为什么": 5.2
+      "为什么": 5.6
     }
   },
   "non_manual_map": [
@@ -324,8 +324,8 @@
       "label": "疑问",
       "semantics": "抬眉 + 睁眼 + 头微前倾",
       "span": {
-        "start": 5.419,
-        "end": 7.182
+        "start": 5.353,
+        "end": 7.116
       },
       "peak_expression": [
         "surprised",
@@ -350,8 +350,8 @@
       "label": "否定",
       "semantics": "摇头 + 皱眉",
       "span": {
-        "start": 5.419,
-        "end": 7.182
+        "start": 5.353,
+        "end": 7.116
       },
       "peak_expression": [
         "angry",
@@ -376,8 +376,8 @@
       "label": "程度",
       "semantics": "张口 + 瞪眼 + 头微后仰",
       "span": {
-        "start": 5.419,
-        "end": 7.182
+        "start": 5.353,
+        "end": 7.116
       },
       "peak_expression": [
         "aa",
