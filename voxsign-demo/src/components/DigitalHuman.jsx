@@ -4,9 +4,23 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
 
-const ASSET_BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ASSET_BASE = 'https://cdn.jsdelivr.net/gh/hurricane197/voxsign@main/voxsign-web/public';
+const FALLBACK_ASSET_BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const MODEL_URL = `${ASSET_BASE}/models/avatar.vrm`;
+const FALLBACK_MODEL_URL = `${FALLBACK_ASSET_BASE}/models/avatar.vrm`;
 const FADE_SECONDS = 0.24;
+
+async function fetchAsset(path) {
+  try {
+    const response = await fetch(`${ASSET_BASE}/${path}`);
+    if (response.ok) return response;
+  } catch {
+    // CDN 不可用时使用随站点发布的同源资源。
+  }
+  const response = await fetch(`${FALLBACK_ASSET_BASE}/${path}`);
+  if (!response.ok) throw new Error(`资源读取失败 ${response.status}`);
+  return response;
+}
 
 const BONE_PARENTS = {
   leftUpperArm: 'leftShoulder',
@@ -152,7 +166,7 @@ class VrmMotionEngine {
 
   async ensureClip(entry) {
     if (this.clips.has(entry.word)) return this.clips.get(entry.word);
-    const response = await fetch(`${ASSET_BASE}/${encodedAsset(entry.file)}`);
+    const response = await fetchAsset(encodedAsset(entry.file));
     if (!response.ok) throw new Error(`动作读取失败 ${response.status}`);
     const data = await response.json();
     this._parents = data.parents ?? BONE_PARENTS;
@@ -508,14 +522,23 @@ const DigitalHuman = forwardRef(function DigitalHuman({
         (event) => {
           if (event.total) setProgress(Math.min(96, Math.round((event.loaded / event.total) * 100)));
         },
-        reject,
+        () => {
+          loader.load(
+            FALLBACK_MODEL_URL,
+            resolve,
+            (event) => {
+              if (event.total) setProgress(Math.min(96, Math.round((event.loaded / event.total) * 100)));
+            },
+            reject,
+          );
+        },
       );
     });
 
     const ready = (async () => {
       callbacksRef.current.onStatus?.({ state: 'loading', label: '模型加载中' });
       const [indexResponse, gltf] = await Promise.all([
-        fetch(`${ASSET_BASE}/motions/index.json`),
+        fetchAsset('motions/index.json'),
         loadModel(),
       ]);
       if (!indexResponse.ok) throw new Error('动作索引读取失败');
