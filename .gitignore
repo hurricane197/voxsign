@@ -21,4 +21,6 @@ __pycache__/
 voxsign-web/node_modules/
 voxsign-web/dist/
 voxsign-web/.playwright-cli/
+voxsign-demo/node_modules/
+voxsign-demo/dist/
 *.log
