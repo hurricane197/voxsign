@@ -31,24 +31,32 @@ function refineAvatarAppearance(vrm) {
 
     const isLongHair = objectMaterials.some((material) => material?.name === 'Hair_00_HAIR');
     if (!isLongHair) return;
-    const position = object.geometry.attributes.position;
+    const geometry = object.geometry;
+    const position = geometry.attributes.position;
+    const sourceIndex = geometry.index?.array ?? Uint32Array.from({ length: position.count }, (_, index) => index);
+    const keptIndices = [];
+    for (let index = 0; index < sourceIndex.length; index += 3) {
+      const a = sourceIndex[index];
+      const b = sourceIndex[index + 1];
+      const c = sourceIndex[index + 2];
+      const centerY = (position.getY(a) + position.getY(b) + position.getY(c)) / 3;
+      const centerZ = (position.getZ(a) + position.getZ(b) + position.getZ(c)) / 3;
+      const isChestFrontHair = centerY < 1.355 && centerZ > 0.005;
+      if (!isChestFrontHair) keptIndices.push(a, b, c);
+    }
+    geometry.setIndex(keptIndices);
+
     for (let index = 0; index < position.count; index += 1) {
-      const x = position.getX(index);
       const y = position.getY(index);
       const z = position.getZ(index);
-      if (y >= 1.35 || Math.abs(z) < 0.015) continue;
-      const lowerWeight = THREE.MathUtils.clamp((1.35 - y) / 0.3, 0, 1);
-      if (z > 0) {
-        const frontWeight = THREE.MathUtils.clamp(z / 0.075, 0.2, 1);
-        const clearance = 0.075 * lowerWeight * frontWeight;
-        position.setXYZ(index, x + Math.sign(x) * clearance * 0.18, y, z + clearance);
-      } else if (z < -0.05) {
+      if (y < 1.35 && z < -0.05) {
+        const lowerWeight = THREE.MathUtils.clamp((1.35 - y) / 0.3, 0, 1);
         position.setZ(index, z - 0.05 * lowerWeight);
       }
     }
     position.needsUpdate = true;
-    object.geometry.computeBoundingBox();
-    object.geometry.computeBoundingSphere();
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
   });
 
   for (const material of materials) {

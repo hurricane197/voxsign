@@ -9,6 +9,7 @@ import {
   Clock3,
   Expand,
   Focus,
+  GraduationCap,
   History,
   Library,
   LoaderCircle,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import DigitalHuman from '@/components/DigitalHuman';
+import ClassroomImport from '@/pages/ClassroomImport';
 import { DEMO_SENTENCES, formatTime, groupLexicon, relativeTime, tokenizeText } from '@/lib/signLanguage';
 
 const DEFAULT_TEXT = DEMO_SENTENCES[0];
@@ -109,6 +111,7 @@ export default function Index() {
   const [subtitles, setSubtitles] = useState(true);
   const [dynamicBackground, setDynamicBackground] = useState(true);
   const [drawer, setDrawer] = useState(null);
+  const [view, setView] = useState('workspace');
   const [query, setQuery] = useState('');
   const [listening, setListening] = useState(false);
   const [history, setHistory] = useState(() => {
@@ -201,6 +204,7 @@ export default function Index() {
     };
     setCurrentText(token.label);
     setTokens([token]);
+    setView('workspace');
     setDrawer(null);
     try {
       await humanRef.current?.play([token], rate);
@@ -218,7 +222,19 @@ export default function Index() {
 
   function playHistory(item) {
     setDrawer(null);
+    setView('workspace');
     runTranslation(item.text, item.rate ?? 1);
+  }
+
+  function openWorkspace() {
+    setDrawer(null);
+    setView('workspace');
+  }
+
+  function generateLesson(lessonText) {
+    setDrawer(null);
+    setView('workspace');
+    runTranslation(lessonText);
   }
 
   function startListening() {
@@ -270,12 +286,13 @@ export default function Index() {
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <header className="topbar">
-        <button type="button" className="brand" onClick={() => setDrawer(null)} aria-label="VoxSign 首页">
+        <button type="button" className="brand" onClick={openWorkspace} aria-label="VoxSign 首页">
           <span className="brand-mark"><BrandMark /></span>
           <span>VoxSign</span>
         </button>
         <nav className="main-nav" aria-label="主导航">
-          <button type="button" className={!drawer || !['lexicon'].includes(drawer) ? 'active' : ''} onClick={() => setDrawer(null)}>实时手语</button>
+          <button type="button" className={view === 'workspace' && drawer !== 'lexicon' ? 'active' : ''} onClick={openWorkspace}>实时手语</button>
+          <button type="button" className={view === 'classroom' ? 'active' : ''} onClick={() => { setDrawer(null); setView('classroom'); }}>课堂导入</button>
           <button type="button" className={drawer === 'lexicon' ? 'active' : ''} onClick={() => setDrawer('lexicon')}>手语词库</button>
         </nav>
         <div className="topbar-actions">
@@ -283,12 +300,13 @@ export default function Index() {
             <span className="status-dot" />
             <span>{systemStatus.label}</span>
           </div>
+          <IconButton label="课堂导入" className="mobile-lesson-button" onClick={() => { setDrawer(null); setView('classroom'); }}><GraduationCap size={18} /></IconButton>
           <IconButton label="最近记录" onClick={() => setDrawer('history')}><History size={18} /></IconButton>
           <IconButton label="设置" onClick={() => setDrawer('settings')}><Settings2 size={18} /></IconButton>
         </div>
       </header>
 
-      <main className="workspace">
+      <main className={`workspace ${view === 'classroom' ? 'workspace-hidden' : ''}`}>
         <aside className="panel input-panel">
           <div className="panel-heading">
             <div><AudioLines size={17} /><h2>语音输入</h2></div>
@@ -455,6 +473,8 @@ export default function Index() {
           <div className="history-footer"><span>LOCAL</span><span>{history.length}/20</span></div>
         </aside>
       </main>
+
+      {view === 'classroom' && <ClassroomImport onGenerate={generateLesson} onBack={openWorkspace} />}
 
       {drawer && (
         <div className="drawer-layer" role="presentation">
