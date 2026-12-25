@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:41:48.728Z",
+  "generated_at": "2026-12-25T03:18:27.284Z",
   "base": "http://localhost:5198/",
   "viewport": "1440x900",
   "max_dir_deg": 3,
@@ -9,7 +9,7 @@
     "position": [
       0,
       1.17,
-      1.914
+      1.915
     ],
     "target": [
       0,
@@ -17,14 +17,14 @@
       0
     ],
     "fov": 30,
-    "aspect": 1.834,
+    "aspect": 1.325,
     "canvas": [
-      1060,
-      578
+      1020,
+      770
     ],
     "stage": [
-      1060,
-      578
+      1020,
+      770
     ]
   },
   "idle": {
@@ -450,70 +450,70 @@
       {
         "bone": "leftLowerArm",
         "ndc": [
-          0.158,
-          -0.138
+          0.218,
+          -0.137
         ]
       },
       {
         "bone": "rightLowerArm",
         "ndc": [
-          -0.158,
-          -0.138
+          -0.218,
+          -0.137
         ]
       },
       {
         "bone": "leftHand",
         "ndc": [
-          0.163,
-          -0.563
+          0.226,
+          -0.562
         ]
       },
       {
         "bone": "rightHand",
         "ndc": [
-          -0.163,
-          -0.563
+          -0.226,
+          -0.562
         ]
       },
       {
         "bone": "leftIndexDistal",
         "ndc": [
-          0.152,
-          -0.807
+          0.21,
+          -0.806
         ]
       },
       {
         "bone": "rightIndexDistal",
         "ndc": [
-          -0.152,
-          -0.807
+          -0.21,
+          -0.806
         ]
       },
       {
         "bone": "leftThumbDistal",
         "ndc": [
-          0.112,
+          0.156,
           -0.684
         ]
       },
       {
         "bone": "rightThumbDistal",
         "ndc": [
-          -0.112,
+          -0.155,
           -0.684
         ]
       },
       {
         "bone": "leftLittleDistal",
         "ndc": [
-          0.15,
+          0.208,
           -0.769
         ]
       },
       {
         "bone": "rightLittleDistal",
         "ndc": [
-          -0.15,
+          -0.208,
           -0.769
         ]
       }
@@ -544,13 +544,13 @@
         "occluded": false
       },
       "leftMiddleDistal": {
-        "bone_distance": 1.907,
+        "bone_distance": 1.908,
         "nearest": 1.881,
         "nearest_mesh": "Body_1",
         "occluded": false
       },
       "rightMiddleDistal": {
-        "bone_distance": 1.907,
+        "bone_distance": 1.908,
         "nearest": 1.881,
         "nearest_mesh": "Body_1",
         "occluded": false
@@ -565,7 +565,7 @@
       0.85
     ],
     "max_error_deg": 0,
-    "max_ndc": 0.807,
+    "max_ndc": 0.806,
     "results": [
       {
         "word": "FS_0",
@@ -574,7 +574,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_1",
@@ -583,7 +583,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_2",
@@ -592,7 +592,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_3",
@@ -601,7 +601,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_4",
@@ -610,7 +610,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.601,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_5",
@@ -619,7 +619,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.4,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_6",
@@ -628,7 +628,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_7",
@@ -637,7 +637,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_8",
@@ -646,7 +646,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_9",
@@ -655,7 +655,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_A",
@@ -664,7 +664,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.803,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_B",
@@ -673,7 +673,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.601,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_C",
@@ -682,7 +682,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_D",
@@ -691,7 +691,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.733,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_E",
@@ -700,7 +700,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.709,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_F",
@@ -709,7 +709,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.5,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_G",
@@ -718,7 +718,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.508,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_H",
@@ -727,7 +727,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.505,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_I",
@@ -736,7 +736,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.801,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_J",
@@ -745,7 +745,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 2.043,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_K",
@@ -754,7 +754,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_L",
@@ -763,7 +763,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_M",
@@ -772,7 +772,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.867,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_N",
@@ -781,7 +781,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.842,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_O",
@@ -790,7 +790,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.544,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_P",
@@ -799,7 +799,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.571,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_Q",
@@ -808,7 +808,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.577,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_R",
@@ -817,7 +817,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_S",
@@ -826,7 +826,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.767,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_T",
@@ -835,7 +835,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.741,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_U",
@@ -844,7 +844,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_V",
@@ -853,7 +853,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_W",
@@ -862,7 +862,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_X",
@@ -871,7 +871,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_Y",
@@ -880,7 +880,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 1.8,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "FS_Z",
@@ -889,7 +889,7 @@
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
         "worst_t": 3,
-        "worst_ndc": 0.807
+        "worst_ndc": 0.806
       },
       {
         "word": "一起",
@@ -897,8 +897,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.8,
-        "worst_ndc": 0.579
+        "worst_t": 1.567,
+        "worst_ndc": 0.639
       },
       {
         "word": "上课",
@@ -906,8 +906,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.569,
-        "worst_ndc": 0.358
+        "worst_t": 1.367,
+        "worst_ndc": 0.49
       },
       {
         "word": "下午",
@@ -915,8 +915,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.667,
-        "worst_ndc": 0.577
+        "worst_t": 1.433,
+        "worst_ndc": 0.629
       },
       {
         "word": "下课",
@@ -924,8 +924,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.5,
-        "worst_ndc": 0.498
+        "worst_t": 1.2,
+        "worst_ndc": 0.558
       },
       {
         "word": "不懂",
@@ -933,8 +933,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.633,
-        "worst_ndc": 0.807
+        "worst_t": 1.467,
+        "worst_ndc": 0.806
       },
       {
         "word": "不能",
@@ -942,8 +942,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.567,
-        "worst_ndc": 0.807
+        "worst_t": 1.3,
+        "worst_ndc": 0.806
       },
       {
         "word": "为什么",
@@ -951,8 +951,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.5,
-        "worst_ndc": 0.571
+        "worst_t": 1.172,
+        "worst_ndc": 0.568
       },
       {
         "word": "书",
@@ -960,8 +960,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.608,
-        "worst_ndc": 0.807
+        "worst_t": 1.3,
+        "worst_ndc": 0.806
       },
       {
         "word": "什么",
@@ -969,8 +969,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.533,
-        "worst_ndc": 0.807
+        "worst_t": 1.208,
+        "worst_ndc": 0.806
       },
       {
         "word": "今天",
@@ -978,8 +978,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.737,
-        "worst_ndc": 0.807
+        "worst_t": 1.539,
+        "worst_ndc": 0.806
       },
       {
         "word": "他",
@@ -987,8 +987,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.567,
-        "worst_ndc": 0.807
+        "worst_t": 1.303,
+        "worst_ndc": 0.806
       },
       {
         "word": "作业",
@@ -996,8 +996,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.537,
-        "worst_ndc": 0.807
+        "worst_t": 1.267,
+        "worst_ndc": 0.806
       },
       {
         "word": "你",
@@ -1005,8 +1005,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.701,
-        "worst_ndc": 0.807
+        "worst_t": 1.567,
+        "worst_ndc": 0.806
       },
       {
         "word": "再见",
@@ -1014,8 +1014,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.667,
-        "worst_ndc": 0.807
+        "worst_t": 1.409,
+        "worst_ndc": 0.806
       },
       {
         "word": "写",
@@ -1023,8 +1023,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.468,
-        "worst_ndc": 0.807
+        "worst_t": 1.167,
+        "worst_ndc": 0.806
       },
       {
         "word": "函数",
@@ -1032,8 +1032,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.504,
-        "worst_ndc": 0.807
+        "worst_t": 1.167,
+        "worst_ndc": 0.806
       },
       {
         "word": "分子",
@@ -1041,8 +1041,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.6,
-        "worst_ndc": 0.807
+        "worst_t": 1.268,
+        "worst_ndc": 0.806
       },
       {
         "word": "加速度",
@@ -1050,8 +1050,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.54,
-        "worst_ndc": 0.807
+        "worst_t": 1.267,
+        "worst_ndc": 0.806
       },
       {
         "word": "化学反应",
@@ -1059,8 +1059,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.533,
-        "worst_ndc": 0.568
+        "worst_t": 1.167,
+        "worst_ndc": 0.661
       },
       {
         "word": "原子",
@@ -1068,8 +1068,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.504,
-        "worst_ndc": 0.807
+        "worst_t": 1.233,
+        "worst_ndc": 0.806
       },
       {
         "word": "可以",
@@ -1077,8 +1077,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.571,
-        "worst_ndc": 0.807
+        "worst_t": 1.3,
+        "worst_ndc": 0.806
       },
       {
         "word": "同学",
@@ -1086,8 +1086,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.6,
-        "worst_ndc": 0.807
+        "worst_t": 1.267,
+        "worst_ndc": 0.806
       },
       {
         "word": "向量",
@@ -1095,8 +1095,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.567,
-        "worst_ndc": 0.807
+        "worst_t": 1.267,
+        "worst_ndc": 0.806
       },
       {
         "word": "听",
@@ -1104,8 +1104,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.6,
-        "worst_ndc": 0.526
+        "worst_t": 1.303,
+        "worst_ndc": 0.609
       },
       {
         "word": "哪里",
@@ -1113,8 +1113,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.677,
-        "worst_ndc": 0.807
+        "worst_t": 1.4,
+        "worst_ndc": 0.806
       },
       {
         "word": "多",
@@ -1122,8 +1122,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.533,
-        "worst_ndc": 0.807
+        "worst_t": 1.106,
+        "worst_ndc": 0.806
       },
       {
         "word": "大",
@@ -1131,8 +1131,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.605,
-        "worst_ndc": 0.807
+        "worst_t": 1.339,
+        "worst_ndc": 0.806
       },
       {
         "word": "好",
@@ -1140,8 +1140,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.7,
-        "worst_ndc": 0.807
+        "worst_t": 1.444,
+        "worst_ndc": 0.806
       },
       {
         "word": "学习",
@@ -1149,8 +1149,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.6,
-        "worst_ndc": 0.669
+        "worst_t": 1.367,
+        "worst_ndc": 0.707
       },
       {
         "word": "学校",
@@ -1158,7 +1158,7 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.703,
+        "worst_t": 1.433,
         "worst_ndc": 0.507
       },
       {
@@ -1167,8 +1167,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.967,
-        "worst_ndc": 0.807
+        "worst_t": 1.733,
+        "worst_ndc": 0.806
       },
       {
         "word": "定理",
@@ -1176,8 +1176,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.577,
-        "worst_ndc": 0.807
+        "worst_t": 1.267,
+        "worst_ndc": 0.806
       },
       {
         "word": "对",
@@ -1185,8 +1185,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.504,
-        "worst_ndc": 0.807
+        "worst_t": 1.167,
+        "worst_ndc": 0.806
       },
       {
         "word": "对不起",
@@ -1194,8 +1194,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.533,
-        "worst_ndc": 0.461
+        "worst_t": 1.233,
+        "worst_ndc": 0.555
       },
       {
         "word": "导数",
@@ -1203,8 +1203,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.672,
-        "worst_ndc": 0.807
+        "worst_t": 1.433,
+        "worst_ndc": 0.806
       },
       {
         "word": "小",
@@ -1212,8 +1212,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.64,
-        "worst_ndc": 0.475
+        "worst_t": 1.403,
+        "worst_ndc": 0.514
       },
       {
         "word": "少",
@@ -1221,8 +1221,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.54,
-        "worst_ndc": 0.497
+        "worst_t": 1.275,
+        "worst_ndc": 0.573
       },
       {
         "word": "帮助",
@@ -1230,8 +1230,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.668,
-        "worst_ndc": 0.536
+        "worst_t": 1.433,
+        "worst_ndc": 0.617
       },
       {
         "word": "开始",
@@ -1239,8 +1239,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.608,
-        "worst_ndc": 0.807
+        "worst_t": 1.333,
+        "worst_ndc": 0.806
       },
       {
         "word": "快",
@@ -1248,8 +1248,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.47,
-        "worst_ndc": 0.807
+        "worst_t": 1.1,
+        "worst_ndc": 0.806
       },
       {
         "word": "怎么",
@@ -1257,8 +1257,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.537,
-        "worst_ndc": 0.807
+        "worst_t": 1.2,
+        "worst_ndc": 0.806
       },
       {
         "word": "想",
@@ -1266,8 +1266,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.476,
-        "worst_ndc": 0.807
+        "worst_t": 1.1,
+        "worst_ndc": 0.806
       },
       {
         "word": "慢",
@@ -1275,8 +1275,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.5,
-        "worst_ndc": 0.807
+        "worst_t": 1.101,
+        "worst_ndc": 0.806
       },
       {
         "word": "懂",
@@ -1284,8 +1284,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.769,
-        "worst_ndc": 0.463
+        "worst_t": 1.533,
+        "worst_ndc": 0.494
       },
       {
         "word": "我",
@@ -1293,8 +1293,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.802,
-        "worst_ndc": 0.807
+        "worst_t": 1.633,
+        "worst_ndc": 0.806
       },
       {
         "word": "我们",
@@ -1302,8 +1302,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.6,
-        "worst_ndc": 0.807
+        "worst_t": 1.267,
+        "worst_ndc": 0.806
       },
       {
         "word": "教室",
@@ -1311,8 +1311,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.7,
-        "worst_ndc": 0.807
+        "worst_t": 1.473,
+        "worst_ndc": 0.806
       },
       {
         "word": "数列",
@@ -1320,8 +1320,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.467,
-        "worst_ndc": 0.807
+        "worst_t": 1.07,
+        "worst_ndc": 0.806
       },
       {
         "word": "方程",
@@ -1329,8 +1329,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.47,
-        "worst_ndc": 0.807
+        "worst_t": 1.067,
+        "worst_ndc": 0.806
       },
       {
         "word": "早上",
@@ -1338,8 +1338,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.605,
-        "worst_ndc": 0.619
+        "worst_t": 1.271,
+        "worst_ndc": 0.566
       },
       {
         "word": "时间",
@@ -1347,8 +1347,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.5,
-        "worst_ndc": 0.807
+        "worst_t": 1.2,
+        "worst_ndc": 0.806
       },
       {
         "word": "明天",
@@ -1356,8 +1356,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.536,
-        "worst_ndc": 0.807
+        "worst_t": 1.135,
+        "worst_ndc": 0.806
       },
       {
         "word": "昨天",
@@ -1365,8 +1365,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.467,
-        "worst_ndc": 0.807
+        "worst_t": 1.167,
+        "worst_ndc": 0.806
       },
       {
         "word": "有",
@@ -1374,8 +1374,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.472,
-        "worst_ndc": 0.807
+        "worst_t": 1.139,
+        "worst_ndc": 0.806
       },
       {
         "word": "概率",
@@ -1383,8 +1383,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.568,
-        "worst_ndc": 0.807
+        "worst_t": 1.306,
+        "worst_ndc": 0.806
       },
       {
         "word": "没有",
@@ -1392,8 +1392,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.5,
-        "worst_ndc": 0.481
+        "worst_t": 1.169,
+        "worst_ndc": 0.551
       },
       {
         "word": "现在",
@@ -1401,8 +1401,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.506,
-        "worst_ndc": 0.55
+        "worst_t": 1.233,
+        "worst_ndc": 0.64
       },
       {
         "word": "电压",
@@ -1410,8 +1410,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.467,
-        "worst_ndc": 0.807
+        "worst_t": 1.133,
+        "worst_ndc": 0.806
       },
       {
         "word": "电流",
@@ -1419,8 +1419,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.434,
-        "worst_ndc": 0.561
+        "worst_t": 1.067,
+        "worst_ndc": 0.589
       },
       {
         "word": "电路",
@@ -1428,8 +1428,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.644,
-        "worst_ndc": 0.807
+        "worst_t": 1.306,
+        "worst_ndc": 0.806
       },
       {
         "word": "电阻",
@@ -1437,8 +1437,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.471,
-        "worst_ndc": 0.807
+        "worst_t": 1.105,
+        "worst_ndc": 0.806
       },
       {
         "word": "看",
@@ -1446,8 +1446,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.633,
-        "worst_ndc": 0.807
+        "worst_t": 1.405,
+        "worst_ndc": 0.806
       },
       {
         "word": "知道",
@@ -1455,8 +1455,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.668,
-        "worst_ndc": 0.807
+        "worst_t": 1.404,
+        "worst_ndc": 0.806
       },
       {
         "word": "矩阵",
@@ -1464,8 +1464,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.471,
-        "worst_ndc": 0.657
+        "worst_t": 1.069,
+        "worst_ndc": 0.617
       },
       {
         "word": "积分",
@@ -1473,8 +1473,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.667,
-        "worst_ndc": 0.551
+        "worst_t": 1.367,
+        "worst_ndc": 0.59
       },
       {
         "word": "答案",
@@ -1482,8 +1482,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.47,
-        "worst_ndc": 0.807
+        "worst_t": 1.167,
+        "worst_ndc": 0.806
       },
       {
         "word": "细胞",
@@ -1491,8 +1491,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.539,
-        "worst_ndc": 0.807
+        "worst_t": 1.203,
+        "worst_ndc": 0.806
       },
       {
         "word": "结束",
@@ -1500,8 +1500,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.634,
-        "worst_ndc": 0.807
+        "worst_t": 1.372,
+        "worst_ndc": 0.806
       },
       {
         "word": "老师",
@@ -1509,8 +1509,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 2.073,
-        "worst_ndc": 0.807
+        "worst_t": 1.834,
+        "worst_ndc": 0.806
       },
       {
         "word": "考试",
@@ -1518,8 +1518,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.5,
-        "worst_ndc": 0.807
+        "worst_t": 1.167,
+        "worst_ndc": 0.806
       },
       {
         "word": "要",
@@ -1527,8 +1527,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.7,
-        "worst_ndc": 0.807
+        "worst_t": 1.5,
+        "worst_ndc": 0.806
       },
       {
         "word": "讲",
@@ -1536,8 +1536,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.633,
-        "worst_ndc": 0.807
+        "worst_t": 1.335,
+        "worst_ndc": 0.806
       },
       {
         "word": "说",
@@ -1545,8 +1545,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.636,
-        "worst_ndc": 0.525
+        "worst_t": 1.433,
+        "worst_ndc": 0.626
       },
       {
         "word": "请",
@@ -1554,8 +1554,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.533,
-        "worst_ndc": 0.807
+        "worst_t": 1.143,
+        "worst_ndc": 0.806
       },
       {
         "word": "谢谢",
@@ -1563,8 +1563,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.933,
-        "worst_ndc": 0.807
+        "worst_t": 1.5,
+        "worst_ndc": 0.806
       },
       {
         "word": "重力",
@@ -1572,8 +1572,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.537,
-        "worst_ndc": 0.807
+        "worst_t": 1.267,
+        "worst_ndc": 0.806
       },
       {
         "word": "错",
@@ -1581,8 +1581,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.733,
-        "worst_ndc": 0.487
+        "worst_t": 1.474,
+        "worst_ndc": 0.574
       },
       {
         "word": "问题",
@@ -1590,8 +1590,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 2.133,
-        "worst_ndc": 0.807
+        "worst_t": 1.873,
+        "worst_ndc": 0.806
       },
       {
         "word": "集合",
@@ -1599,8 +1599,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.5,
-        "worst_ndc": 0.807
+        "worst_t": 1.167,
+        "worst_ndc": 0.806
       },
       {
         "word": "黑板",
@@ -1608,8 +1608,8 @@
         "bones": 36,
         "worst_error_deg": 0,
         "worst_bone": "rightThumbProximal",
-        "worst_t": 1.567,
-        "worst_ndc": 0.807
+        "worst_t": 1.241,
+        "worst_ndc": 0.806
       }
     ],
     "gesture_screenshot_word": "谢谢"

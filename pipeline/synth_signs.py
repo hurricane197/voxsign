@@ -670,6 +670,8 @@ def library_factories(with_plans=False):
 
 
 HEAD_STILL = 0.5  # 动作前后各留 0.5 秒静止（TASKS.md 任务 1.1 的录制规范）
+TEMPO = 0.7      # 整条时间线的压缩比：原时间预算按"评审逐词看清手型"定（单词约 1.8–2.5 秒），
+                 # 而真人打手语约每秒 1 个词。压缩后单词约 1.2–1.7 秒（含起手），句子约每词 0.9–1.4 秒。
 
 
 # 到位过冲（M-自然感）：真人做手势不会恰好停在目标姿势上，会冲过一点点再落回来。
@@ -913,9 +915,9 @@ def frame_landmarks(params):
 
 def build_word(word, factory, rng, noise, dropout):
     frames = [resolve(f) for f in factory()]
-    shift = HEAD_STILL - frames[0]["t"]
+    t0 = frames[0]["t"]
     for f in frames:
-        f["t"] += shift
+        f["t"] = HEAD_STILL + (f["t"] - t0) * TEMPO
     total = frames[-1]["t"]
     count = int(round(total * FPS)) + 1
 

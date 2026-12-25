@@ -268,7 +268,9 @@ def main():
     ap.add_argument("--speed", type=float, default=17.5, help="世界空间速度上限（度/帧）")
     ap.add_argument("--jerk", type=float, default=8.0, help="世界空间 jerk 上限（度/帧²）")
     ap.add_argument("--flips", type=int, default=0, help="允许的「来回抖」次数（0 = 一次都不许）")
-    ap.add_argument("--holds", type=float, default=0.15, help="演示词的保持段占比下限（0 表示不检查）")
+    # 保持段占比下限：原 0.15 是按旧节奏（单词约 1.8–2.5 秒）定的；synth_signs.TEMPO 把时间线压到 0.7 倍后，
+    # 同样的保持时长占比随之下降（实测 5 个手写词 12–14%），按同一比例重标定为 0.10。
+    ap.add_argument("--holds", type=float, default=0.10, help="演示词的保持段占比下限（0 表示不检查）")
     ap.add_argument("--library-speed", type=float, default=19.0)
     ap.add_argument("--library-jerk", type=float, default=12.0)
     ap.add_argument("--chain", type=float, default=25.0, help="世界速度上界（父链相加，度/帧）")
@@ -286,6 +288,8 @@ def main():
         if path.name == "index.json":
             continue
         clip = json.loads(path.read_text(encoding="utf-8"))
+        if "frames" not in clip:  # 同目录下的非片段文件（如前端词库 lexicon.json）
+            continue
         word = clip.get("word", path.stem)
         is_demo = word in DEMO_WORDS
         if args.demo_only and not is_demo:

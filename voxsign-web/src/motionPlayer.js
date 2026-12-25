@@ -630,9 +630,12 @@ export class MotionPlayer {
     const t = this.sequenceTime;
     const taps = this.sequence.filter === false ? null : this._filterTaps();
     if (!taps) {
+      this._restoreClean();
       this._mixAt(t);
+      this._rememberClean();
       return;
     }
+    this._restoreClean();
     const nodes = this._filterNodes();
     const total = this.sequence.total;
     const acc = nodes.map(() => null);
@@ -647,6 +650,29 @@ export class MotionPlayer {
       });
     }
     nodes.forEach((node, i) => node.quaternion.copy(acc[i]));
+    this._rememberClean();
+  }
+
+  /**
+   * 本层上次写出的姿势（叠加强度之外的"干净姿势"）。
+   *
+   * 为什么需要：mixer 对轨道数值没变的骨骼**不会再写回**（实测 three r186：只用右手打的词里，
+   * 左上臂整段不变，被别的层改过之后 mixer 不会把它还原）。之后叠加的层（身体语言）靠
+   * "上一帧叠了什么、这一帧先撤销"工作，前提正是每帧有人把骨骼重写一遍——前提不成立时
+   * 它会每帧在上一次的结果上继续叠，非主动手被一路转到头顶、再转到背后。
+   * 所以每次求值前先把骨骼还原成本层上次写出的姿势，求值后记下新的。
+   */
+  _restoreClean() {
+    for (const { node, quat } of this._cleanPose?.values() ?? []) node.quaternion.copy(quat);
+  }
+
+  _rememberClean() {
+    if (!this._cleanPose) this._cleanPose = new Map();
+    for (const node of this._filterNodes()) {
+      const entry = this._cleanPose.get(node);
+      if (entry) entry.quat.copy(node.quaternion);
+      else this._cleanPose.set(node, { node, quat: node.quaternion.clone() });
+    }
   }
 
   /** 把所有在场片段的 mixer 写到时刻 tt（不加滤波）。动作权重与时刻的汇总规则见下方注释。
@@ -848,6 +874,7 @@ export class MotionPlayer {
     this.sequenceTime = 0;
     for (const seg of this.sequence?.segments ?? []) seg.action.stop();
     this.sequence = null;
+    this._cleanPose = null;
   }
 
   /**

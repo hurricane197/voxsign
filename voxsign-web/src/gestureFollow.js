@@ -86,8 +86,11 @@ export class GestureFollow {
     if (!node || weight <= 1e-4) return;
     const entry = { node, before: node.quaternion.clone(), after: null };
     node.updateWorldMatrix(true, false);
-    const world = node.getWorldQuaternion(_q);
-    const local = world.clone().invert().multiply(delta).multiply(world);
+    // 换算到局部要按**父骨骼**的世界旋转共轭：P⁻¹·Δ·P 叠上去，世界偏差才正好是 Δ。
+    // （按骨骼自己的世界旋转共轭是错的：Δ 是绕世界轴的旋转，被骨骼相对父骨骼的转角一搅，
+    //   "绕 X 向前转 75°"在小臂上会变成向侧后方摆——非主动手待命位曾因此横在身侧。）
+    const parentWorld = node.parent ? node.parent.getWorldQuaternion(_q) : _q.identity();
+    const local = parentWorld.clone().invert().multiply(delta).multiply(parentWorld);
     if (weight < 0.9999) {
       const full = local.clone();
       local.identity().slerp(full, weight);
