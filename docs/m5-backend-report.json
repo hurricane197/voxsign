@@ -1,0 +1,129 @@
+{
+  "milestone": "M5 产品化：后端自检（任务 5.2 / 5.3 / 5.4）",
+  "generated": "2026-12-23T18:49:45",
+  "passed": false,
+  "checks": [
+    {
+      "name": "术语后台的读写（5.2）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "terms": 20,
+        "empty_store_removed": true,
+        "set_source": "override",
+        "doc_mentions": true,
+        "store_rows": 1,
+        "partial_update_keeps_gesture": true,
+        "bad_word_error": "'量子隧穿' 不在术语表里；只有这 20 个学科术语可改打法：定理、函数、方程、导数、积分、矩阵、向量、概率、集合、数列、电路、电压、电阻、电流、分子、原子、细胞、重力、加速度、化学反应",
+        "reset_source": "default"
+      }
+    },
+    {
+      "name": "动作片段上传 / 替换（5.2）",
+      "passed": false,
+      "problems": [
+        "真目录上传后片段数不是 80：116",
+        "一键重建索引的账不对：{'clips': 116, 'terms': 20, 'missing_clip': [], 'index': '/Users/yuhan/Documents/CatPaw/voxsign/voxsign-web/public/motions/index.json', 'doc': '/Users/yuhan/Documents/CatPaw/voxsign/pipeline/tmp-m5-16731/文档.md', 'rebuilt_at': '2026-12-23T18:49:45'}"
+      ],
+      "info": {
+        "rejected": {
+          "缺字段": true,
+          "word 不一致": true,
+          "空帧": true,
+          "时长非法": true,
+          "不是对象": true
+        },
+        "first": {
+          "replaced": false,
+          "clips": 1
+        },
+        "second_replaced": true,
+        "real": {
+          "clips": 116,
+          "missing": []
+        },
+        "rebuild": {
+          "clips": 116,
+          "terms": 20
+        }
+      }
+    },
+    {
+      "name": "课前预生成与缓存（5.3）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "sentences": [
+          "大家好",
+          "今天讲函数和方程",
+          "作业写在黑板上",
+          "这个定理我不懂"
+        ],
+        "key_variants": 1,
+        "counts": {
+          "sentences": 4,
+          "words": 12,
+          "missing_clip": [],
+          "total_duration_ms": 22973.4
+        },
+        "saved_sentences": 4,
+        "cache_entries": 4,
+        "provider": {
+          "enabled": true,
+          "entries": 4,
+          "lookups": 2,
+          "hits": 1,
+          "keys": [
+            "今天讲函数和方程",
+            "作业写在黑板上",
+            "大家好",
+            "这个定理我不懂"
+          ]
+        }
+      }
+    },
+    {
+      "name": "课中命中缓存（5.3，与实时通道对照）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "hit": {
+          "cached": true,
+          "source": "cache",
+          "gloss_ms": 0.0,
+          "lookup_ms": 0.0,
+          "notes": [
+            "命中课前预生成缓存（M5 任务 5.3）：gloss + 查表两段按 0 计"
+          ]
+        },
+        "miss": {
+          "cached": false,
+          "source": "realtime"
+        },
+        "summary_cached": 1
+      }
+    },
+    {
+      "name": "3 分钟演示脚本（5.4）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "steps": [
+          "S1·speak",
+          "S2·speak",
+          "S3·question",
+          "S4·feedback",
+          "S5·admin"
+        ],
+        "question": {
+          "display": "今天 上课 讲 [疑问] 什么",
+          "marks": [
+            "question"
+          ],
+          "contrast": "今天 上课 讲 函数",
+          "contrast_marks": []
+        }
+      }
+    }
+  ]
+}

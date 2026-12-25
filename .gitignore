@@ -1,0 +1,24 @@
+# Python 管线
+pipeline/.venv/
+pipeline/.venv-*/
+pipeline/keypoints/
+pipeline/review/
+pipeline/words.json
+pipeline/robust/
+pipeline/robust-kp/
+pipeline/tmp/
+pipeline/tmp-smoke/
+pipeline/tmp-*/
+pipeline/cache/
+# 注：pipeline/data/terms.json（术语后台的覆盖）**不忽略**——它和
+# docs/学科术语手语打法约定表.md 是一对，要一起进版本库，不然约定表会跟它分家。
+pipeline/reports/
+pipeline/raw/*.mp4
+pipeline/raw/*.mov
+__pycache__/
+
+# Web 端
+voxsign-web/node_modules/
+voxsign-web/dist/
+voxsign-web/.playwright-cli/
+*.log

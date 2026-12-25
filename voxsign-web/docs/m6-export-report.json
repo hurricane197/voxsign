@@ -1,0 +1,74 @@
+{
+  "tool": "M6 任务 6.4 整节课视频导出",
+  "generated_at": "2026-12-20T15:18:36.758Z",
+  "lesson": "未命名讲稿",
+  "framing": "upper",
+  "rate": 1.15,
+  "fps": 30,
+  "pause_s": 0.6,
+  "sentences": [
+    {
+      "index": 1,
+      "text": "大家好",
+      "display": "大 好",
+      "words": [
+        "大",
+        "好"
+      ],
+      "fingerspell": [],
+      "total": 3.88,
+      "frames": 116
+    },
+    {
+      "index": 2,
+      "text": "今天讲函数和方程",
+      "display": "今天 讲 函数 方程",
+      "words": [
+        "今天",
+        "讲",
+        "函数",
+        "方程"
+      ],
+      "fingerspell": [],
+      "total": 5.4,
+      "frames": 162
+    },
+    {
+      "index": 3,
+      "text": "作业写在黑板上",
+      "display": "作业 写 黑板",
+      "words": [
+        "作业",
+        "写",
+        "黑板"
+      ],
+      "fingerspell": [],
+      "total": 4.35,
+      "frames": 131
+    },
+    {
+      "index": 4,
+      "text": "这个定理我不懂",
+      "display": "定理 我 [否定] 不懂",
+      "words": [
+        "定理",
+        "我",
+        "不懂"
+      ],
+      "fingerspell": [],
+      "total": 4.9,
+      "frames": 147
+    }
+  ],
+  "frames": 556,
+  "duration_s": 18.53,
+  "encoder": {
+    "exe": "ffmpeg",
+    "h264": true,
+    "vp9": true
+  },
+  "output": "docs/lesson-video.mp4",
+  "gif": null,
+  "console_errors": [],
+  "output_bytes": 2060791
+}

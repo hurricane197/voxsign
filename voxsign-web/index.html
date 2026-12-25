@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VoxSign · 课堂手语数字人</title>
+    <style>
+      :root {
+        --bg: #0f1216;
+        --panel: #161a21;
+        --panel-2: #1b202a;
+        --line: #262c36;
+        --ink: #e7eaee;
+        --dim: #8b98a8;
+        --accent: #4c8fd6;
+        --accent-deep: #1d4f7c;
+        --accent-soft: rgba(76, 143, 214, .13);
+        --green: #57a56c;
+        --warn: #d9a355;
+        --radius: 10px;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        background: var(--bg); color: var(--ink); overflow: hidden;
+        font: 13.5px/1.65 ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+        display: grid;
+        grid-template-areas: "top top" "stage side" "controls controls";
+        grid-template-columns: minmax(0, 1fr) 420px;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+
+      /* ---------- 顶栏 ---------- */
+      #topbar {
+        grid-area: top; z-index: 10;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        padding: 9px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+      }
+      #topbar .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; letter-spacing: .3px; }
+      #topbar .brand::before {
+        content: ""; width: 10px; height: 10px; border-radius: 3px;
+        background: linear-gradient(135deg, #4c8fd6, #7ec8ff);
+      }
+      #topbar .brand small { color: var(--dim); font-weight: 400; font-size: 12px; margin-left: 2px; }
+      #topbar #status { color: var(--dim); font-size: 12.5px; }
+      #topbar .grow { flex: 1 1 auto; }
+      #topbar .badge { padding: 1px 8px; border-radius: 999px; background: #3a2c15; color: #ffd08a; font-size: 11px; }
+      #topbar .meta { color: var(--dim); font-size: 12px; }
+      #topbar .meta b { color: var(--ink); font-weight: 600; }
+
+      /* ---------- 左：数字人舞台 ---------- */
+      #stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; }
+      #stage canvas { display: block; }
+      #stage .stage-tag {
+        position: absolute; left: 12px; bottom: 12px; z-index: 5; color: var(--dim); font-size: 12px;
+        background: rgba(15, 18, 22, .72); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px;
+      }
+      .stage-tools {
+        position: absolute; right: 12px; bottom: 12px; z-index: 5; display: flex; gap: 6px;
+      }
+      .stage-tools button {
+        font: inherit; font-size: 12px; color: var(--ink); cursor: pointer;
+        background: rgba(15, 18, 22, .72); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px;
+      }
+      .stage-tools button:hover { border-color: var(--accent); }
+
+      /* ---------- 右：侧栏（Tab：词库 / 术语 / 字幕 / 工具） ---------- */
+      #side {
+        grid-area: side; min-height: 0; display: flex; flex-direction: column;
+        background: var(--panel); border-left: 1px solid var(--line);
+      }
+      #tabs { display: flex; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid var(--line); }
+      #tabs button {
+        font: inherit; font-size: 13px; color: var(--dim); cursor: pointer;
+        background: none; border: none; border-bottom: 2px solid transparent;
+        padding: 6px 12px 9px;
+      }
+      #tabs button:hover { color: var(--ink); }
+      #tabs button.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+      .tab-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 14px 16px; }
+      .tab-panel[hidden] { display: none; }
+      .tab-panel .panel-head { color: var(--dim); font-size: 12px; margin: 0 0 8px; }
+      .tool-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+      .tool-row button {
+        font: inherit; font-size: 12.5px; color: var(--ink); cursor: pointer;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px;
+      }
+      .tool-row button:hover { border-color: var(--accent); }
+      .tool-row input[type="text"] {
+        flex: 1 1 120px; min-width: 100px; font: inherit; font-size: 12.5px; color: var(--ink);
+        background: #12151b; border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px;
+      }
+      .tool-row .hint { color: var(--dim); font-size: 11.5px; }
+      .tool-row input[type="number"] { width: 52px; }
+
+      /* 词库：分组词块 */
+      .word-group { margin-bottom: 12px; }
+      .word-group h3 {
+        margin: 0 0 6px; font-size: 11.5px; font-weight: 600; color: var(--dim);
+        letter-spacing: .5px; display: flex; align-items: baseline; gap: 6px;
+      }
+      .word-group h3 .count { font-weight: 400; opacity: .7; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip {
+        position: relative; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px;
+        transition: border-color .12s, background .12s, transform .12s;
+      }
+      .chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+      .chip:active { transform: scale(.96); }
+      .chip.primary { background: var(--accent-deep); border-color: var(--accent); color: #fff; }
+      .chip .add {
+        position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; display: none;
+        align-items: center; justify-content: center; font-size: 11px; line-height: 1;
+        color: #fff; background: var(--accent); border-radius: 999px; border: none; cursor: pointer;
+      }
+      .chip:hover .add { display: flex; }
+      .chip.fs { color: #a8c6e8; font-variant-numeric: tabular-nums; }
+
+      /* 术语：卡片 */
+      #term-cards h3 {
+        margin: 4px 0 6px; font-size: 11.5px; font-weight: 600; color: var(--dim);
+        letter-spacing: .5px; display: flex; align-items: baseline; gap: 6px;
+      }
+      #term-cards h3 .count { font-weight: 400; opacity: .7; }
+      .term-card {
+        position: relative; display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 9px 12px; margin-bottom: 7px; transition: border-color .12s, background .12s;
+      }
+      .term-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+      .term-card.primary { background: var(--accent-deep); border-color: var(--accent); }
+      .term-card .term-word { font-size: 14.5px; font-weight: 600; min-width: 52px; }
+      .term-card .term-body { flex: 1 1 auto; min-width: 0; padding-right: 16px; }
+      .term-card .fingers {
+        display: inline-block; font-size: 11px; letter-spacing: 1.5px; color: #a8c6e8;
+        background: var(--accent-soft); border-radius: 5px; padding: 0 6px; margin-right: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .term-card .gesture { color: var(--dim); font-size: 12px; margin-top: 2px; }
+      .term-card .play-glyph { position: absolute; top: 8px; right: 10px; color: var(--dim); font-size: 11px; }
+      .term-card:hover .play-glyph { color: var(--accent); }
+      #term-result { color: var(--dim); font-size: 12px; flex: 1 1 100%; }
+      #term-result b { color: #7ec8ff; }
+
+      /* 字幕流：常驻侧栏底部，与数字人同时可见（双通道） */
+      #asr-panel {
+        flex: 0 0 30%; min-height: 150px; overflow-y: auto;
+        border-top: 1px solid var(--line); padding: 10px 14px 12px; background: #12151b;
+      }
+      #asr-panel .asr-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 2px; }
+      #asr-panel .asr-head b { color: #7ec8ff; font-size: 13px; }
+      #asr-panel #asr-state { font-size: 11px; color: var(--dim); text-align: right; }
+      #asr-panel #asr-latency { color: var(--dim); font-size: 11px; margin-bottom: 8px; }
+      #asr-subtitles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      #asr-subtitles li { border-left: 3px solid var(--accent); padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,.03); }
+      #asr-subtitles li[data-mode="subtitle_only"] { border-left-color: #b0713a; }
+      #asr-subtitles li[data-source="manual"] { border-left-color: #4f8f5f; }
+      #asr-subtitles li .sub-head { font-size: 12px; color: #b9c0c9; }
+      #asr-subtitles li .sub-body { font-size: 14px; }
+      #asr-subtitles li .sub-foot { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+      #asr-subtitles li .flag-btn {
+        font: inherit; font-size: 11px; color: #ffd08a; background: #3a2c15; border: 1px solid #6b4a1f;
+        border-radius: 6px; padding: 1px 7px; cursor: pointer;
+      }
+      #asr-subtitles li[data-flag="1"] { outline: 1px dashed #ffd08a; }
+      #asr-hint { color: var(--dim); font-size: 11.5px; margin-top: 10px; }
+      #asr-hint code { color: #b9c0c9; }
+
+      /* 工具 Tab：入口卡片 */
+      .tool-card {
+        width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 11px 14px; margin-bottom: 8px; transition: border-color .12s, background .12s;
+      }
+      .tool-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+      .tool-card b { display: block; font-size: 14px; }
+      .tool-card span { color: var(--dim); font-size: 12px; }
+
+      /* ---------- 底部：组句条 ---------- */
+      #controls {
+        grid-area: controls; z-index: 10;
+        background: var(--panel); border-top: 1px solid var(--line);
+        padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 6px;
+      }
+      #controls .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      #controls input[type="text"] {
+        flex: 1 1 420px; min-width: 220px; font: inherit; color: var(--ink);
+        background: #12151b; border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px;
+      }
+      #controls input[type="text"]:focus { outline: none; border-color: var(--accent); }
+      #controls button {
+        font: inherit; font-size: 13px; color: var(--ink); background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 8px; padding: 6px 13px; cursor: pointer;
+        transition: border-color .12s, background .12s;
+      }
+      #controls button:hover { border-color: var(--accent); }
+      #controls button.primary { background: var(--accent-deep); border-color: var(--accent); color: #fff; }
+      #controls .mood { display: flex; align-items: center; gap: 4px; }
+      #controls .mood .label { color: var(--dim); font-size: 12px; margin-right: 2px; }
+      #controls .mood button { padding: 5px 10px; font-size: 12.5px; }
+      #controls .rate { display: flex; align-items: center; gap: 6px; color: #b9c0c9; font-size: 12.5px; }
+      #controls .rate input { width: 100px; }
+      #controls .hint { color: var(--dim); font-size: 11.5px; }
+      #controls .hint code { color: #b9c0c9; }
+      #controls .sep { width: 1px; height: 22px; background: var(--line); }
+
+      /* 盲测面板（浮层） */
+      #blind-panel {
+        position: fixed; inset: 0; z-index: 45; display: grid; place-items: center;
+        background: rgba(4, 6, 9, .62);
+      }
+      #blind-panel[hidden] { display: none; }
+      #blind-panel .score { color: #8ef0a0; }
+      #blind-panel button { font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px; cursor: pointer; margin: 2px; }
+      #blind-panel button.answer { display: block; width: 100%; text-align: left; }
+
+      /* ---------- 弹层：术语后台 / 课前预生成 / 演示排练 ---------- */
+      .modal { position: fixed; inset: 0; z-index: 40; background: rgba(4,6,9,.6); display: grid; place-items: center; }
+      .modal[hidden] { display: none; }
+      .modal .sheet {
+        width: min(1000px, 94vw); max-height: 88vh; overflow: auto; background: var(--panel);
+        border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 18px;
+      }
+      .modal .sheet-head { display: flex; align-items: baseline; gap: 10px; }
+      .modal .sheet-head h2 { font-size: 16px; margin: 0; }
+      .modal .sheet-head .grow { flex: 1 1 auto; }
+      .modal .sheet-head .close { font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+      .modal .muted { color: var(--dim); font-size: 12px; }
+      .modal table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+      .modal th, .modal td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+      .modal th { color: var(--dim); font-weight: 500; }
+      .modal td input { width: 100%; font: inherit; color: var(--ink); background: #12151b; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+      .modal button { font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+      .modal button.primary { background: var(--accent-deep); border-color: var(--accent); color: #fff; }
+      .modal textarea { width: 100%; min-height: 150px; font: inherit; color: var(--ink); background: #12151b; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+      .modal .result { margin-top: 8px; font-size: 12px; color: var(--dim); white-space: pre-wrap; }
+      .modal details.doc { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+      .modal details.doc summary { cursor: pointer; color: #b9c0c9; font-size: 13px; }
+      .modal details.doc pre { max-height: 260px; overflow: auto; font-size: 12px; color: var(--dim); white-space: pre-wrap; background: #0f1216; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+      .modal ol.steps { margin: 10px 0 0; padding-left: 20px; }
+      .modal ol.steps li { margin-bottom: 4px; }
+      .modal ol.steps li[data-ok="1"] { color: #8ef0a0; }
+      .modal ol.steps li[data-ok="0"] { color: #ff9a9a; }
+      .modal .badge { padding: 1px 6px; border-radius: 999px; background: #6b4a1f; color: #ffd08a; font-size: 11px; }
+    </style>
+  </head>
+  <body>
+    <header id="topbar">
+      <span class="brand">VoxSign<small>课堂手语数字人</small></span>
+      <span id="status">加载模型中…</span>
+      <span id="source-badge" class="badge" hidden></span>
+      <span class="grow"></span>
+      <span class="meta" id="clip-info">动作片段：—</span>
+      <span class="meta" id="sequence-info"></span>
+    </header>
+
+    <main id="stage">
+      <span class="stage-tag" id="stage-tag">数字人 · 拼接播放</span>
+      <div class="stage-tools">
+        <button id="btn-framing" title="切换取景：上半身 / 手部特写 / 全身">取景：上半身</button>
+        <button id="btn-idle" title="自然微动开关：呼吸 / 重心 / 目光">自然微动</button>
+      </div>
+    </main>
+
+    <aside id="side">
+      <nav id="tabs">
+        <button data-tab="lexicon" class="active">词库</button>
+        <button data-tab="terms">术语</button>
+        <button data-tab="asr">语音</button>
+        <button data-tab="tools">工具</button>
+      </nav>
+
+      <section class="tab-panel" data-panel="lexicon">
+        <div class="tool-row">
+          <button id="btn-all">连放前 10 词</button>
+          <button id="btn-hand">手势演示（11 词）</button>
+          <button id="btn-blind">盲测模式</button>
+          <label class="hint">抽题
+            <input id="blind-rounds" type="number" value="20" min="2" max="116" style="width:56px"
+              title="M6 复测建议 20 题（高频词）；M1 的 5 词盲测填 5" />
+          </label>
+        </div>
+        <p class="panel-head">点击词立刻播放；悬停出「＋」把词加进下面的句子。</p>
+        <div id="lexicon-groups"></div>
+        <div class="word-group" id="fingerspell-group" hidden>
+          <h3>手指字母 · 数字<span class="count"></span></h3>
+          <div class="chips" id="fingerspell-chips"></div>
+        </div>
+        <div id="word-row" hidden></div>
+      </section>
+
+      <section class="tab-panel" data-panel="terms" hidden>
+        <div class="tool-row">
+          <input id="term-query" type="text" spellcheck="false" placeholder="点查：这个词在不在库、有没有打法" aria-label="术语点查" />
+          <button id="btn-term">点查</button>
+          <span id="term-result">—</span>
+        </div>
+        <p class="panel-head">术语没有国标打法，下面的「手指字母 + 描述性手势」是与特教老师逐条约定的结果（见工具 → 术语后台）。点击卡片播放。</p>
+        <div id="term-cards"></div>
+      </section>
+
+      <section class="tab-panel" data-panel="asr" hidden>
+        <p class="panel-head">语音通道：老师开口说话，字幕流实时出现在右下角，数字人同步打手语。</p>
+        <div class="tool-row">
+          <button id="btn-mic">开麦说一句</button>
+          <button id="btn-asr-script">离线回放 10 句</button>
+          <button id="btn-feedback">这一句看不懂</button>
+        </div>
+        <p id="asr-hint">语音通道要后端：<code>python pipeline/server.py</code>；「离线回放」不需要麦克风。</p>
+      </section>
+
+      <section class="tab-panel" data-panel="tools" hidden>
+        <p class="panel-head">演示与运维入口（演示台功能都收在这里）。</p>
+        <button class="tool-card" id="btn-admin">
+          <b>术语词表管理后台</b>
+          <span>老师改术语打法约定的地方：改完保存，约定表文档立刻重写，不用改代码不用重启。</span>
+        </button>
+        <button class="tool-card" id="btn-pregen">
+          <b>课前预生成通道</b>
+          <span>把整节课讲稿粘进来，离线逐句算 gloss、查动作库写进缓存；课中先查缓存，绕开实时延迟。</span>
+        </button>
+        <button class="tool-card" id="btn-demo">
+          <b>3 分钟演示排练</b>
+          <span>按演示脚本把完整流程连跑一遍，每步打勾，连绿三遍再上台。</span>
+        </button>
+      </section>
+
+      <section id="asr-panel" aria-label="字幕流">
+        <div class="asr-head">
+          <b>字幕流</b>
+          <span id="asr-state">未连接</span>
+        </div>
+        <div id="asr-latency">延迟：—</div>
+        <ol id="asr-subtitles"></ol>
+      </section>
+    </aside>
+
+    <footer id="controls">
+      <div class="row">
+        <input id="gloss-input" type="text" spellcheck="false" aria-label="gloss 序列"
+          placeholder="输入或从词库里点「＋」拼一句话，比如：老师 今天 上课 讲 什么" />
+        <span class="mood">
+          <span class="label">语气</span>
+          <button id="btn-question" title="疑问句：眉毛上扬，从插入处管到句尾">疑问</button>
+          <button id="btn-negation" title="否定句：摇头，从插入处管到句尾">否定</button>
+          <button id="btn-strong" title="程度加强：表情 + 头部动作，从插入处管到句尾">程度强</button>
+        </span>
+        <label class="rate">语速 <input id="rate" type="range" min="0.6" max="1.6" step="0.05" value="1" /><span id="rate-label">1.00×</span></label>
+        <button id="btn-gloss" class="primary">打这句话</button>
+        <button id="btn-replay" title="重播上一句">重播</button>
+        <button id="btn-stop">停止</button>
+      </div>
+      <div class="row">
+        <span class="hint" id="hint">词之间用空格；语气标记写 <code>[疑问] / [否定] / [程度]</code>，从该处管到句尾。</span>
+      </div>
+    </footer>
+
+    <section id="blind-panel" hidden></section>
+
+    <section id="admin-panel" class="modal" hidden>
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2>术语词表管理后台</h2>
+          <span class="muted" id="admin-summary">—</span>
+          <span class="grow"></span>
+          <button id="admin-rebuild">一键重建词表索引</button>
+          <button id="admin-close" class="close">关闭</button>
+        </div>
+        <p class="muted">
+          老师改的就是这一张表：改完保存，<code>docs/学科术语手语打法约定表.md</code> 立刻重写。
+          这就是「系统」和「demo」的分界线——不用改代码、不用重启。
+        </p>
+        <div class="result" id="admin-result">正在读取…</div>
+        <table id="admin-table">
+          <thead>
+            <tr><th>术语</th><th>手指字母</th><th>描述性手势</th><th>来源</th><th>动作片段</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <details class="doc">
+          <summary>《学科术语手语打法约定表》（改完立刻重写这份文件）</summary>
+          <pre id="admin-doc">—</pre>
+        </details>
+      </div>
+    </section>
+
+    <section id="pregen-panel" class="modal" hidden>
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2>课前预生成通道</h2>
+          <span class="grow"></span>
+          <button id="pregen-refresh">刷新缓存</button>
+          <button id="pregen-close" class="close">关闭</button>
+        </div>
+        <p class="muted">
+          把整节课讲稿粘进来 → 离线逐句算 gloss、查动作库 → 写进缓存。课中实时通道先查缓存，
+          命中就跳过 gloss + 查表，延迟问题直接绕过。
+        </p>
+        <textarea id="pregen-text" spellcheck="false">大家好。
+今天讲函数和方程。
+作业写在黑板上。
+这个定理我不懂。</textarea>
+        <div class="row" style="display:flex; gap:8px; margin-top:8px;">
+          <button id="pregen-run" class="primary">预生成这节课</button>
+          <span class="muted" id="pregen-status">—</span>
+        </div>
+        <div class="result" id="pregen-result"></div>
+      </div>
+    </section>
+
+    <section id="demo-panel" class="modal" hidden>
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2>3 分钟演示排练</h2>
+          <span class="muted" id="demo-status">—</span>
+          <span class="grow"></span>
+          <button id="demo-run" class="primary">跑一遍</button>
+          <button id="demo-close" class="close">关闭</button>
+        </div>
+        <p class="muted" id="demo-note">脚本见 <code>pipeline/demo_script.json</code>（TASKS.md 任务 5.4）。</p>
+        <ol class="steps" id="demo-steps"></ol>
+        <div class="result" id="demo-result"></div>
+      </div>
+    </section>
+
+    <script>
+      // Tab 切换（词库 / 术语 / 字幕 / 工具）——纯展示层，不碰播放器
+      const tabButtons = document.querySelectorAll('#tabs [data-tab]');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach((x) => x.classList.toggle('active', x === btn));
+          document.querySelectorAll('#side [data-panel]').forEach((p) => {
+            p.hidden = p.dataset.panel !== btn.dataset.tab;
+          });
+        });
+      });
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

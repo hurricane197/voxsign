@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-23T13:41:51.890Z",
+  "base": "http://localhost:5185/",
+  "ws": "ws://127.0.0.1:8019/ws/session",
+  "problems": [],
+  "errors": [],
+  "passed": true,
+  "injected": {
+    "ready_state": "已连接：replay（占位识别） / 热词 20 个 / 动作库 80 词 / 置信度门槛 0.6",
+    "subtitles": 1,
+    "queued": 0,
+    "played": 1,
+    "latency_text": "延迟 320 + 0.4 + 0.02 + 200 = 520ms（ASR/gloss/查表/渲染）",
+    "state_text": "识别中：老师今天",
+    "flushed": 0,
+    "sequence": {
+      "words": [
+        "老师"
+      ],
+      "total": 2.9296120631682063
+    },
+    "subtitle_only": {
+      "dom": 1,
+      "state_text": "只上字幕：low_confidence(0.55)",
+      "queued": 0,
+      "played": 1
+    },
+    "degraded_text": "降级：asr_timeout（这一段只出字幕）"
+  },
+  "backend": {
+    "ready": {
+      "type": "ready",
+      "engine": "replay",
+      "hotword_count": 20,
+      "hotwords": [
+        "定理",
+        "函数",
+        "方程",
+        "导数",
+        "积分",
+        "矩阵",
+        "向量",
+        "概率",
+        "集合",
+        "数列",
+        "电路",
+        "电压",
+        "电阻",
+        "电流",
+        "分子",
+        "原子",
+        "细胞",
+        "重力",
+        "加速度",
+        "化学反应"
+      ],
+      "motion_words": 116,
+      "sample_rate": 16000,
+      "frame_ms": 100,
+      "confidence_threshold": 0.6,
+      "asr_timeout_ms": 3000,
+      "budget": {
+        "asr_ms": 400,
+        "gloss_ms": 300,
+        "lookup_ms": 50,
+        "render_ms": 200,
+        "total_ms": 2000
+      },
+      "gloss_engine": "rules",
+      "placeholder": true,
+      "cache": {
+        "enabled": true,
+        "entries": 4,
+        "lookups": 0,
+        "hits": 0,
+        "keys": [
+          "今天讲函数和方程",
+          "作业写在黑板上",
+          "大家好",
+          "这个定理我不懂"
+        ]
+      }
+    },
+    "frames": 252,
+    "stream": {
+      "count": 10,
+      "signed": 9,
+      "subtitle_only": [
+        {
+          "id": "U7",
+          "reason": "low_confidence(0.55)",
+          "confidence": 0.55
+        }
+      ],
+      "display": [
+        "U1 老师 今天 上课 讲 [疑问] 什么",
+        "U2 定理 我 [否定] 不懂",
+        "U3 今天 作业 [程度] 多",
+        "U4 你 [疑问] 知道 函数",
+        "U5 老师 讲 导数 我 [否定] 不懂",
+        "U6 明天 下午 可以 上课",
+        "U8 电阻 小 电流 大",
+        "U9 老师 讲 定理",
+        "U10 今天 讲 分子 原子"
+      ],
+      "state_text": "这一段结束：10 句（打了 9 / 只字幕 1）"
+    },
+    "before_flush": {
+      "queued": 8,
+      "played": 1
+    },
+    "after_flush": {
+      "flushed": 8,
+      "queued": 0,
+      "played": 9,
+      "playedIds": [
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U8",
+        "U9",
+        "U10"
+      ]
+    }
+  }
+}

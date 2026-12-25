@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-12-23T13:55:24.617Z",
+  "base": "http://localhost:5186/",
+  "ws": "ws://127.0.0.1:8020/ws/session",
+  "problems": [],
+  "errors": [],
+  "passed": true,
+  "layout": {
+    "stage": {
+      "x": 0,
+      "y": 44,
+      "w": 1020,
+      "h": 770
+    },
+    "panel": {
+      "x": 1021,
+      "y": 583,
+      "w": 419,
+      "h": 231
+    },
+    "canvas": {
+      "w": 1020,
+      "h": 770
+    },
+    "canvasInStage": true,
+    "stageLeftOfPanel": true
+  },
+  "controls": {
+    "term": true,
+    "rate": true,
+    "replay": true,
+    "feedback": true
+  },
+  "manual": {
+    "plan": {
+      "text": "今天 讲 函数 方程",
+      "words": [
+        "今天",
+        "讲",
+        "函数",
+        "方程"
+      ],
+      "total": 4.455884620938144,
+      "missing": []
+    },
+    "dom": 1,
+    "stream": [
+      "M1:manual"
+    ]
+  },
+  "replay": {
+    "text": "今天 讲 函数 方程",
+    "total": 4.455884620938144
+  },
+  "rate": {
+    "slow": 6.349354379204481,
+    "fast": 2.179741751681793
+  },
+  "lookup": {
+    "known": {
+      "word": "定理",
+      "in_library": true,
+      "duration": 1.8786,
+      "has_term": true,
+      "fingers": "D L",
+      "gesture": "左手掌心向上当“纸面”，右手食指在左掌上画一条线，再双手向两侧摊开表示“成立”"
+    },
+    "unknown": {
+      "word": "量子隧穿",
+      "in_library": false,
+      "duration": null,
+      "has_term": false,
+      "fingers": null,
+      "gesture": null
+    }
+  },
+  "admin_initial": {
+    "counts": {
+      "terms": 20,
+      "overrides": 0,
+      "in_library": 20,
+      "missing_clip": []
+    },
+    "terms": 20
+  },
+  "admin_set": {
+    "term": {
+      "word": "定理",
+      "fingers": "D L X M5",
+      "gesture": "右手食指先点一下，再沿左掌心向右上划一条线（后台验收用）",
+      "source": "override",
+      "in_library": true,
+      "duration": 1.8786
+    },
+    "doc": {
+      "path": "/Users/yuhan/Documents/CatPaw/voxsign/docs/学科术语手语打法约定表.md",
+      "exists": true,
+      "chars": 1784
+    },
+    "last": {
+      "ok": true,
+      "term": {
+        "word": "定理",
+        "fingers": "D L X M5",
+        "gesture": "右手食指先点一下，再沿左掌心向右上划一条线（后台验收用）",
+        "source": "override",
+        "updated_at": "2026-12-23T21:55:32",
+        "in_library": true,
+        "clip": {
+          "word": "定理",
+          "label": "定理",
+          "file": "motions/定理.json",
+          "duration": 1.8786,
+          "frames": 57,
+          "bones": 36,
+          "source": "synthetic:定理"
+        }
+      },
+      "doc": "/Users/yuhan/Documents/CatPaw/voxsign/docs/学科术语手语打法约定表.md"
+    }
+  },
+  "admin_doc": {
+    "path": "/Users/yuhan/Documents/CatPaw/voxsign/docs/学科术语手语打法约定表.md",
+    "exists": true,
+    "has_fingers": true,
+    "has_tag": true
+  },
+  "bad_upload": {
+    "ok": false,
+    "detail": "POST /api/motions/%E8%B0%A2%E8%B0%A2 -> 400：片段里的 word='我' 与要替换的词 '谢谢' 不一致"
+  },
+  "good_upload": {
+    "ok": true,
+    "replaced": true,
+    "duration": 2.3333,
+    "clips": 116,
+    "missing": []
+  },
+  "rebuild": {
+    "clips": 116,
+    "terms": 20,
+    "missing_clip": [],
+    "index": "/Users/yuhan/Documents/CatPaw/voxsign/voxsign-web/public/motions/index.json",
+    "doc": "/Users/yuhan/Documents/CatPaw/voxsign/docs/学科术语手语打法约定表.md",
+    "rebuilt_at": "2026-12-23T21:55:32"
+  },
+  "admin_reset": {
+    "term": {
+      "word": "定理",
+      "fingers": "D L",
+      "gesture": "左手掌心向上当“纸面”，右手食指在左掌上画一条线，再双手向两侧摊开表示“成立”",
+      "source": "default",
+      "in_library": true,
+      "duration": 1.8786
+    }
+  },
+  "pregen_open": null,
+  "pregen": {
+    "sentences": 4,
+    "total_duration_ms": 22973.4,
+    "keys": [
+      "大家好",
+      "今天讲函数和方程",
+      "作业写在黑板上",
+      "这个定理我不懂"
+    ]
+  },
+  "pregen_cache": {
+    "entries": 4,
+    "total_duration_ms": 22973.4,
+    "path": "/Users/yuhan/Documents/CatPaw/voxsign/pipeline/cache/pregen.json",
+    "keys": [
+      "今天讲函数和方程",
+      "作业写在黑板上",
+      "大家好",
+      "这个定理我不懂"
+    ]
+  },
+  "cache_hit": {
+    "mode": "sign",
+    "cached": true,
+    "source": "cache",
+    "display": "今天 讲 函数 方程",
+    "latency": {
+      "type": "latency",
+      "id": "U1",
+      "asr_ms": 300,
+      "gloss_ms": 0,
+      "lookup_ms": 0,
+      "render_ms": 200,
+      "total_ms": 500,
+      "budget": {
+        "asr_ms": 400,
+        "gloss_ms": 300,
+        "lookup_ms": 50,
+        "render_ms": 200,
+        "total_ms": 2000
+      },
+      "within_budget": true,
+      "notes": [
+        "命中课前预生成缓存（M5 任务 5.3）：gloss + 查表两段按 0 计"
+      ]
+    }
+  },
+  "cache_miss": {
+    "mode": "sign",
+    "cached": false,
+    "source": "realtime"
+  },
+  "demo_script": {
+    "name": "VoxSign 3 分钟课堂演示",
+    "target_seconds": 180,
+    "steps": [
+      {
+        "id": "S1",
+        "title": "① 自我介绍",
+        "kind": "speak",
+        "display": "你 好 我 老师",
+        "missing": []
+      },
+      {
+        "id": "S2",
+        "title": "② 一句带术语的专业课内容",
+        "kind": "speak",
+        "display": "今天 讲 函数 方程 作业 写 黑板",
+        "missing": []
+      },
+      {
+        "id": "S3",
+        "title": "③ 疑问句的表情差异",
+        "kind": "question",
+        "display": "今天 上课 讲 [疑问] 什么",
+        "missing": []
+      },
+      {
+        "id": "S4",
+        "title": "④ 演示「看不懂」反馈标记",
+        "kind": "feedback",
+        "display": "老师 今天 上课 讲 [疑问] 什么",
+        "missing": []
+      },
+      {
+        "id": "S5",
+        "title": "⑤ 打开词表后台改一个词并立刻生效",
+        "kind": "admin",
+        "display": null,
+        "missing": null
+      }
+    ]
+  },
+  "demo_runs": {
+    "runs": [
+      {
+        "passed": true,
+        "durationMs": 15,
+        "steps": [
+          "S1ok",
+          "S2ok",
+          "S3ok",
+          "S4ok",
+          "S5ok"
+        ]
+      },
+      {
+        "passed": true,
+        "durationMs": 15,
+        "steps": [
+          "S1ok",
+          "S2ok",
+          "S3ok",
+          "S4ok",
+          "S5ok"
+        ]
+      },
+      {
+        "passed": true,
+        "durationMs": 14,
+        "steps": [
+          "S1ok",
+          "S2ok",
+          "S3ok",
+          "S4ok",
+          "S5ok"
+        ]
+      }
+    ],
+    "consecutive": 3
+  },
+  "demo_doc": {
+    "has_tag": true
+  },
+  "feedback": {
+    "flagged": {
+      "id": "M5",
+      "text": "老师 今天 上课",
+      "display": "老师 今天 上课",
+      "gloss": [
+        "老师",
+        "今天",
+        "上课"
+      ],
+      "words": 3,
+      "at": "2026-12-23T13:55:33.484Z"
+    },
+    "log": [
+      {
+        "id": "M5",
+        "text": "老师 今天 上课",
+        "words": 3
+      }
+    ],
+    "dom": 1
+  },
+  "expected_errors": 1
+}

@@ -1,0 +1,50 @@
+{
+  "name": "VoxSign 3 分钟课堂演示",
+  "target_seconds": 180,
+  "note": "TASKS.md 任务 5.4 的标准演示脚本。演示者照 narration 口播，页面按 kind 顺序执行。zh 是「说出来的话」，display 由后端用 M3 语言层现算后随脚本一起发出，保证脚本与系统不分家。",
+  "steps": [
+    {
+      "id": "S1",
+      "title": "① 自我介绍",
+      "kind": "speak",
+      "zh": "你好，我是老师。",
+      "narration": "对着麦克风说一句自我介绍，数字人立刻用手语打出来，右边同步挂字幕。",
+      "expect": { "sign": true, "missing": [] }
+    },
+    {
+      "id": "S2",
+      "title": "② 一句带术语的专业课内容",
+      "kind": "speak",
+      "zh": "今天讲函数和方程，作业写在黑板上。",
+      "narration": "这句话里有学科术语；术语打法不是拍脑袋定的，来自项目自己的《术语打法约定表》。",
+      "expect": { "sign": true, "missing": [], "terms": ["函数", "方程", "黑板"] }
+    },
+    {
+      "id": "S3",
+      "title": "③ 疑问句的表情差异",
+      "kind": "question",
+      "zh": "今天上课讲什么？",
+      "contrast_zh": "今天上课讲函数。",
+      "narration": "先打疑问句（抬眉 + 头前倾），再打同词的陈述句——非手部通道的表情差异一眼看得见。",
+      "expect": { "marks": ["question"], "contrast_marks": [] }
+    },
+    {
+      "id": "S4",
+      "title": "④ 演示「看不懂」反馈标记",
+      "kind": "feedback",
+      "zh": "老师今天上课讲什么？",
+      "narration": "观众说看不懂，就点字幕上的「看不懂」——这一句被标下来，课后可以照它补录动作。",
+      "expect": { "feedback": true }
+    },
+    {
+      "id": "S5",
+      "title": "⑤ 打开词表后台改一个词并立刻生效",
+      "kind": "admin",
+      "word": "定理",
+      "fingers": "D L X",
+      "gesture": "右手食指先向下点一下（定义），再从左手掌向右上划一条线（推演）",
+      "narration": "在术语后台把「定理」的打法改一下，保存——约定表当场重写，这就是「系统」和「demo」的分界线。",
+      "expect": { "source": "override", "doc_contains": "D L X" }
+    }
+  ]
+}

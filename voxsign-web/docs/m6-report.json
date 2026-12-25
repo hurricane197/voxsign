@@ -1,0 +1,163 @@
+{
+  "generated_at": "2026-12-23T13:42:32.565Z",
+  "text": "PPT 很重要",
+  "want_queue": [
+    "FS_P",
+    "FS_P",
+    "FS_T",
+    "要"
+  ],
+  "min_move_deg": 15,
+  "min_pair_deg": 10,
+  "max_ndc": 0.98,
+  "say": {
+    "display": "要",
+    "gloss": [
+      "要"
+    ],
+    "fingerspell": [
+      {
+        "text": "PPT",
+        "initials": [
+          "P",
+          "P",
+          "T"
+        ],
+        "kind": "letter",
+        "position": 0
+      }
+    ],
+    "queue": [
+      "FS_P",
+      "FS_P",
+      "FS_T",
+      "要"
+    ],
+    "missing": [],
+    "total": 4.874770375390912
+  },
+  "subtitle": {
+    "id": "SAY-1",
+    "text": "PPT 很重要",
+    "gloss": [
+      "要"
+    ],
+    "display": "要",
+    "mode": "sign",
+    "reason": null,
+    "confidence": null,
+    "confidence_source": "text",
+    "not_in_library": [
+      "重"
+    ],
+    "missing": [],
+    "source": "text",
+    "cached": false
+  },
+  "signing": {
+    "words": [
+      "FS_P",
+      "FS_P",
+      "FS_T",
+      "要"
+    ],
+    "total": 4.875,
+    "segments": [
+      {
+        "word": "FS_P",
+        "start": 0,
+        "body": 1.284
+      },
+      {
+        "word": "FS_P",
+        "start": 0.984,
+        "body": 1.092
+      },
+      {
+        "word": "FS_T",
+        "start": 1.776,
+        "body": 1.205
+      },
+      {
+        "word": "要",
+        "start": 2.682,
+        "body": 2.115
+      }
+    ],
+    "marks": [
+      {
+        "word": "FS_P",
+        "t": 0.642,
+        "move_deg": 117.99,
+        "worst_bone": "rightRingProximal",
+        "ndc": 0.807
+      },
+      {
+        "word": "FS_P",
+        "t": 1.53,
+        "move_deg": 118.55,
+        "worst_bone": "rightRingProximal",
+        "ndc": 0.807
+      },
+      {
+        "word": "FS_T",
+        "t": 2.379,
+        "move_deg": 132.7,
+        "worst_bone": "rightHand",
+        "ndc": 0.807
+      }
+    ],
+    "pair": [
+      {
+        "a": "FS_P",
+        "b": "FS_T",
+        "max_deg": 159.1,
+        "bone": "rightThumbProximal"
+      }
+    ],
+    "sweep": {
+      "steps": 25,
+      "broken": 0,
+      "max_ndc": 0.808
+    },
+    "view": {
+      "mode": "upper",
+      "position": [
+        0,
+        1.17,
+        1.914
+      ],
+      "target": [
+        0,
+        1.131,
+        0
+      ],
+      "fov": 30,
+      "aspect": 1.834,
+      "canvas": [
+        1060,
+        578
+      ],
+      "stage": [
+        1060,
+        578
+      ]
+    }
+  },
+  "export": {
+    "output": "docs/lesson-video.mp4",
+    "encoder": {
+      "exe": "ffmpeg",
+      "h264": true,
+      "vp9": true
+    },
+    "frames": 556,
+    "duration_s": 18.53,
+    "fps": 30,
+    "lesson": "未命名讲稿",
+    "fingerspell_sentences": []
+  },
+  "problems": [],
+  "errors": [],
+  "passed": true
+}

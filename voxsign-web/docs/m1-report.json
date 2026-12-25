@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-23T13:41:07.900Z",
+  "url": "http://localhost:5183/",
+  "clips": [
+    {
+      "word": "你",
+      "tracks": 36,
+      "duration": 2.0341,
+      "source": "synthetic:你",
+      "max_motion_deg": 118.1,
+      "strongest_bone": "rightLowerArm",
+      "profile_deg": [
+        0.2,
+        78.4,
+        116.6,
+        118.1,
+        110.1,
+        44.3,
+        1.2
+      ],
+      "raw_bone_motion_deg": 118.1,
+      "returns_to_rest_deg": 1.2,
+      "geometry_ok": true
+    },
+    {
+      "word": "学习",
+      "tracks": 36,
+      "duration": 1.9,
+      "source": "synthetic:学习",
+      "max_motion_deg": 106,
+      "strongest_bone": "rightLowerArm",
+      "profile_deg": [
+        0.2,
+        81.1,
+        90.6,
+        104.4,
+        106,
+        59.7,
+        2
+      ],
+      "raw_bone_motion_deg": 106,
+      "returns_to_rest_deg": 2,
+      "geometry_ok": true
+    },
+    {
+      "word": "学校",
+      "tracks": 36,
+      "duration": 2.0702,
+      "source": "synthetic:学校",
+      "max_motion_deg": 117.1,
+      "strongest_bone": "rightLowerArm",
+      "profile_deg": [
+        0,
+        106.4,
+        117.1,
+        115.7,
+        114.5,
+        81.1,
+        0.9
+      ],
+      "raw_bone_motion_deg": 117.1,
+      "returns_to_rest_deg": 0.9,
+      "geometry_ok": true
+    },
+    {
+      "word": "我",
+      "tracks": 36,
+      "duration": 2.1353,
+      "source": "synthetic:我",
+      "max_motion_deg": 126,
+      "strongest_bone": "rightLowerArm",
+      "profile_deg": [
+        0,
+        78.2,
+        122.6,
+        126,
+        123.5,
+        55.2,
+        1
+      ],
+      "raw_bone_motion_deg": 126,
+      "returns_to_rest_deg": 1,
+      "geometry_ok": true
+    },
+    {
+      "word": "谢谢",
+      "tracks": 36,
+      "duration": 2.3333,
+      "source": "synthetic:谢谢",
+      "max_motion_deg": 104.6,
+      "strongest_bone": "rightLowerArm",
+      "profile_deg": [
+        0,
+        104.6,
+        96.5,
+        96.2,
+        100.9,
+        81.6,
+        1
+      ],
+      "raw_bone_motion_deg": 104.6,
+      "returns_to_rest_deg": 1,
+      "geometry_ok": true
+    }
+  ],
+  "distinctness": [
+    {
+      "pair": "你/学习",
+      "max_bone_diff_deg": 93,
+      "bone": "leftLowerArm"
+    },
+    {
+      "pair": "你/学校",
+      "max_bone_diff_deg": 118.3,
+      "bone": "leftLowerArm"
+    },
+    {
+      "pair": "你/我",
+      "max_bone_diff_deg": 103.8,
+      "bone": "rightHand"
+    },
+    {
+      "pair": "你/谢谢",
+      "max_bone_diff_deg": 84.3,
+      "bone": "rightLittleProximal"
+    },
+    {
+      "pair": "学习/学校",
+      "max_bone_diff_deg": 71,
+      "bone": "rightHand"
+    },
+    {
+      "pair": "学习/我",
+      "max_bone_diff_deg": 123.9,
+      "bone": "rightHand"
+    },
+    {
+      "pair": "学习/谢谢",
+      "max_bone_diff_deg": 93,
+      "bone": "leftLowerArm"
+    },
+    {
+      "pair": "学校/我",
+      "max_bone_diff_deg": 118.3,
+      "bone": "leftLowerArm"
+    },
+    {
+      "pair": "学校/谢谢",
+      "max_bone_diff_deg": 118.3,
+      "bone": "leftLowerArm"
+    },
+    {
+      "pair": "我/谢谢",
+      "max_bone_diff_deg": 89,
+      "bone": "rightLittleProximal"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "sequence": {
+    "words": 5,
+    "settle_deg": 2.4,
+    "live_playback_time": 0.95,
+    "live_playback_clip": "我"
+  },
+  "problems": []
+}

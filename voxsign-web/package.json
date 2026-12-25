@@ -1,0 +1,30 @@
+{
+  "name": "voxsign-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check-vrm": "node check-vrm.mjs",
+    "verify": "node verify-m0.mjs",
+    "verify:m1": "node verify-m1.mjs",
+    "verify:m2": "node verify-m2.mjs",
+    "verify:m4": "node verify-m4.mjs",
+    "verify:m5": "node verify-m5.mjs",
+    "verify:arms": "node verify-arms.mjs",
+    "verify:m6": "node verify-m6.mjs",
+    "demo": "node demo.mjs",
+    "poses": "node render-poses.mjs",
+    "export-lesson": "node export-lesson.mjs"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.5.5",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.1",
+    "vite": "^8.3.4"
+  }
+}

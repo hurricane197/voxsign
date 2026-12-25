@@ -1,0 +1,15 @@
+# 只给 pipeline/extract.py 用（MediaPipe 关键点提取）。
+#
+# 装到 pipeline/.venv 里，别装到全局环境：
+#   python -m venv .venv
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# 为什么要单独一个虚拟环境：mediapipe 1.x 既删掉了 mp.solutions API，又会把 numpy 顶到 2.x，
+# 而 torch/torchvision 还要求 numpy<2——全局装一次，别人的环境就崩了。
+mediapipe==0.10.21
+numpy<2
+opencv-python<5
+
+# server.py（M4 起）还需要这几个（uvicorn 的 WebSocket 依赖 websockets，
+# 没有它 /ws/session 的升级会被拒，verify-m4 会报"连不上后端"）：
+#   pip install fastapi uvicorn websockets

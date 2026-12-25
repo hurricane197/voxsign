@@ -1,0 +1,230 @@
+{
+  "name": "M4 现场演示 10 句（含 7 句术语句）",
+  "source": "M3 的 eval_set.json 前 30 句里挑了 10 句（期望 gloss / 标记 / 手指字母原样搬过来，标定独立于 M4 的代码）",
+  "note": "asr.final 是**模拟转写**，不是真的录了音：本机没装 funasr、也没有麦克风，所以现场那一栏按 Paraformer + 术语热词的已知错误模式写（吞掉句末疑问词、吗/吧混淆、集合->几何、术语在关热词时被同音字顶掉）。装上 funasr 后要用真录音重跑并替换这一栏——数字会变，判据不变。",
+  "metric": "word_ok = gloss 多重集一致且顺序一致（TASKS.md 的 8/10 口径）；display_ok = 严格一致（连语气标记、手指字母都要对）",
+  "utterances": [
+    {
+      "id": "D01",
+      "from": "E01",
+      "zh": "老师今天上课讲什么？",
+      "expected_gloss": ["老师", "今天", "上课", "讲", "什么"],
+      "expected_marks": [{"index": 4, "type": "question"}],
+      "expected_spatial": {"老师": "左上"},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "老师今天上课讲什么",
+        "no_hotword_final": "老师今天上课讲什么",
+        "confidence": 0.95,
+        "speech_ms": 1900,
+        "asr_latency_ms": 320,
+        "tail_ms": 400,
+        "partials": [
+          {"at_ms": 600, "text": "老师"},
+          {"at_ms": 1200, "text": "老师今天"},
+          {"at_ms": 1700, "text": "老师今天上课讲什么"}
+        ]
+      },
+      "note": "句末问号被 ASR 吞掉是常态；疑问标记靠 什么 这个疑问词拿回来，不影响结果"
+    },
+    {
+      "id": "D02",
+      "from": "E03",
+      "zh": "这个定理我不懂。",
+      "expected_gloss": ["定理", "我", "不懂"],
+      "expected_marks": [{"index": 2, "type": "negation"}],
+      "expected_spatial": {"我": "左上"},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "这个定理我不懂",
+        "no_hotword_final": "这个定里我不懂",
+        "confidence": 0.93,
+        "speech_ms": 1400,
+        "asr_latency_ms": 300,
+        "tail_ms": 350,
+        "partials": [
+          {"at_ms": 600, "text": "这个定理"},
+          {"at_ms": 1100, "text": "这个定理我不懂"}
+        ]
+      },
+      "note": "关掉热词，定理 -> 定里（词表外），整句就废了"
+    },
+    {
+      "id": "D03",
+      "from": "E11",
+      "zh": "今天的作业很多。",
+      "expected_gloss": ["今天", "作业", "多"],
+      "expected_marks": [{"index": 2, "type": "strong"}],
+      "expected_spatial": {},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "今天的作业很多",
+        "no_hotword_final": "今天的作业很多",
+        "confidence": 0.92,
+        "speech_ms": 1500,
+        "asr_latency_ms": 300,
+        "tail_ms": 350,
+        "partials": [
+          {"at_ms": 600, "text": "今天的"},
+          {"at_ms": 1200, "text": "今天的作业"}
+        ]
+      },
+      "note": "无术语：开不开热词都应该对（对照组）"
+    },
+    {
+      "id": "D04",
+      "from": "E14",
+      "zh": "你知道函数吗？",
+      "expected_gloss": ["你", "知道", "函数"],
+      "expected_marks": [{"index": 1, "type": "question"}],
+      "expected_spatial": {"你": "左上"},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "你知道函数吗",
+        "no_hotword_final": "你知道含数吗",
+        "confidence": 0.9,
+        "speech_ms": 1300,
+        "asr_latency_ms": 290,
+        "tail_ms": 350,
+        "partials": [
+          {"at_ms": 600, "text": "你知道"},
+          {"at_ms": 1050, "text": "你知道函数吗"}
+        ]
+      },
+      "note": "含数/函数 是典型的近音混淆，热词把 函数 拉回来"
+    },
+    {
+      "id": "D05",
+      "from": "E16",
+      "zh": "老师讲导数的时候我没听懂。",
+      "expected_gloss": ["老师", "讲", "导数", "我", "不懂"],
+      "expected_marks": [{"index": 4, "type": "negation"}],
+      "expected_spatial": {"老师": "左上", "我": "右上"},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "老师讲导数的时候我没听懂",
+        "no_hotword_final": "老师讲导书的时候我没听懂",
+        "confidence": 0.88,
+        "speech_ms": 2600,
+        "asr_latency_ms": 360,
+        "tail_ms": 400,
+        "partials": [
+          {"at_ms": 700, "text": "老师讲"},
+          {"at_ms": 1500, "text": "老师讲导数的时候"},
+          {"at_ms": 2150, "text": "老师讲导数的时候我没听懂"}
+        ]
+      },
+      "note": "最长的一句，用来量延迟；导数 是热词"
+    },
+    {
+      "id": "D06",
+      "from": "E19",
+      "zh": "明天下午可以上课吗？",
+      "expected_gloss": ["明天", "下午", "可以", "上课"],
+      "expected_marks": [{"index": 2, "type": "question"}],
+      "expected_spatial": {},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "明天下午可以上课吧",
+        "no_hotword_final": "明天下午可以上课吧",
+        "confidence": 0.93,
+        "speech_ms": 2000,
+        "asr_latency_ms": 330,
+        "tail_ms": 400,
+        "partials": [
+          {"at_ms": 700, "text": "明天下午"},
+          {"at_ms": 1500, "text": "明天下午可以上课吧"}
+        ]
+      },
+      "note": "吗/吧 混淆：词全对，但语气标记丢了——严格口径判失败、主口径判通过，两种口径的差就在这里"
+    },
+    {
+      "id": "D07",
+      "from": "E23",
+      "zh": "今天讲概率和集合。",
+      "expected_gloss": ["今天", "讲", "概率", "集合"],
+      "expected_marks": [],
+      "expected_spatial": {},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "今天讲概率和几何",
+        "no_hotword_final": "今天讲盖率和几何",
+        "confidence": 0.55,
+        "speech_ms": 1800,
+        "asr_latency_ms": 340,
+        "tail_ms": 400,
+        "partials": [
+          {"at_ms": 600, "text": "今天讲概率"},
+          {"at_ms": 1400, "text": "今天讲概率和几何"}
+        ]
+      },
+      "note": "两个错叠在一起：集合被听成几何（热词也算不过 几何 这个常用词）+ 置信度 0.55 低于阈值 -> 只上字幕不打手语（宁可不打，不能打错）"
+    },
+    {
+      "id": "D08",
+      "from": "E25",
+      "zh": "电阻小电流大。",
+      "expected_gloss": ["电阻", "小", "电流", "大"],
+      "expected_marks": [],
+      "expected_spatial": {},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "电阻小电流大",
+        "no_hotword_final": "店主小电流大",
+        "confidence": 0.91,
+        "speech_ms": 1500,
+        "asr_latency_ms": 300,
+        "tail_ms": 350,
+        "partials": [
+          {"at_ms": 600, "text": "电阻小"},
+          {"at_ms": 1200, "text": "电阻小电流大"}
+        ]
+      },
+      "note": "术语并列：电阻 -> 店主（关热词时）"
+    },
+    {
+      "id": "D09",
+      "from": "E26",
+      "zh": "老师用PPT讲定理。",
+      "expected_gloss": ["老师", "讲", "定理"],
+      "expected_marks": [],
+      "expected_spatial": {"老师": "左上"},
+      "expected_fingerspell": [{"text": "PPT", "initials": ["P", "P", "T"], "kind": "letter", "position": 1}],
+      "asr": {
+        "final": "老师用PPT讲定理",
+        "no_hotword_final": "老师用PPT讲定里",
+        "confidence": 0.94,
+        "speech_ms": 1700,
+        "asr_latency_ms": 320,
+        "tail_ms": 400,
+        "partials": [
+          {"at_ms": 600, "text": "老师用"},
+          {"at_ms": 1300, "text": "老师用PPT讲定理"}
+        ]
+      },
+      "note": "拉丁串走手指字母（PPT），和 ASR 无关；定理 才是热词那条"
+    },
+    {
+      "id": "D10",
+      "from": "E30",
+      "zh": "今天讲分子和原子。",
+      "expected_gloss": ["今天", "讲", "分子", "原子"],
+      "expected_marks": [],
+      "expected_spatial": {},
+      "expected_fingerspell": [],
+      "asr": {
+        "final": "今天讲分子和原子",
+        "no_hotword_final": "今天讲份子和原字",
+        "confidence": 0.9,
+        "speech_ms": 1900,
+        "asr_latency_ms": 330,
+        "tail_ms": 400,
+        "partials": [
+          {"at_ms": 700, "text": "今天讲"},
+          {"at_ms": 1500, "text": "今天讲分子和原子"}
+        ]
+      },
+      "note": "一句里两个热词"
+    }
+  ]
+}

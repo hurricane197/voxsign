@@ -1,0 +1,155 @@
+{
+  "milestone": "M4 语音接入：ASR 自检（任务 4.1）",
+  "passed": true,
+  "engine_installed": false,
+  "checks": [
+    {
+      "name": "热词表（20 个学科术语）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "count": 20,
+        "chars": 62,
+        "hotwords": "定理 函数 方程 导数 积分 矩阵 向量 概率 集合 数列 电路 电压 电阻 电流 分子 原子 细胞 重力 加速度 化学反应"
+      }
+    },
+    {
+      "name": "真后端把热词/分块参数传进 generate",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "streaming_blocks": 4,
+        "offline_calls": 1
+      }
+    },
+    {
+      "name": "流式中间结果只增不减且是 final 的前缀",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "utterances": 10,
+        "partials_per_utterance": [
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "热词救回了多少术语",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "term_sentences": 7,
+        "terms": 10,
+        "termed_heard_with_hotwords": 9,
+        "termed_heard_without": 1,
+        "rescued": 8,
+        "detail": [
+          {
+            "id": "D02",
+            "terms": [
+              "定理"
+            ],
+            "without_hotwords": [],
+            "with_hotwords": [
+              "定理"
+            ]
+          },
+          {
+            "id": "D04",
+            "terms": [
+              "函数"
+            ],
+            "without_hotwords": [],
+            "with_hotwords": [
+              "函数"
+            ]
+          },
+          {
+            "id": "D05",
+            "terms": [
+              "导数"
+            ],
+            "without_hotwords": [],
+            "with_hotwords": [
+              "导数"
+            ]
+          },
+          {
+            "id": "D07",
+            "terms": [
+              "概率",
+              "集合"
+            ],
+            "without_hotwords": [],
+            "with_hotwords": [
+              "概率"
+            ]
+          },
+          {
+            "id": "D08",
+            "terms": [
+              "电阻",
+              "电流"
+            ],
+            "without_hotwords": [
+              "电流"
+            ],
+            "with_hotwords": [
+              "电阻",
+              "电流"
+            ]
+          },
+          {
+            "id": "D09",
+            "terms": [
+              "定理"
+            ],
+            "without_hotwords": [],
+            "with_hotwords": [
+              "定理"
+            ]
+          },
+          {
+            "id": "D10",
+            "terms": [
+              "分子",
+              "原子"
+            ],
+            "without_hotwords": [],
+            "with_hotwords": [
+              "分子",
+              "原子"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "缺 funasr / 采样率不对时的报错",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "notes": []
+      }
+    },
+    {
+      "name": "PCM 浮点↔16bit / 能量 / 时长",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "frame_ms": 100,
+        "sample_rate": 16000,
+        "frame_bytes": 3200
+      }
+    }
+  ]
+}

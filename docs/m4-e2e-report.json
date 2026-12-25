@@ -1,0 +1,703 @@
+{
+  "milestone": "M4 语音接入：端到端自检（任务 4.2 / 4.3）",
+  "generated": "2026-12-23T18:49:22",
+  "passed": true,
+  "budget_ms": {
+    "asr_ms": 400,
+    "gloss_ms": 300,
+    "lookup_ms": 50,
+    "render_ms": 200,
+    "total_ms": 2000
+  },
+  "checks": [
+    {
+      "name": "端到端正确率（10 句 / 开热词 vs 关热词）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "utterances": 10,
+        "with_hotwords": {
+          "word_ok": 9,
+          "display_ok": 8
+        },
+        "without_hotwords": {
+          "word_ok": 3,
+          "display_ok": 2
+        },
+        "rescued": 6,
+        "rows": [
+          {
+            "id": "D01",
+            "zh": "老师今天上课讲什么？",
+            "heard": "老师今天上课讲什么",
+            "gloss": [
+              "老师",
+              "今天",
+              "上课",
+              "讲",
+              "什么"
+            ],
+            "display": "老师 今天 上课 讲 [疑问] 什么",
+            "expected_gloss": [
+              "老师",
+              "今天",
+              "上课",
+              "讲",
+              "什么"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.95,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          },
+          {
+            "id": "D02",
+            "zh": "这个定理我不懂。",
+            "heard": "这个定理我不懂",
+            "gloss": [
+              "定理",
+              "我",
+              "不懂"
+            ],
+            "display": "定理 我 [否定] 不懂",
+            "expected_gloss": [
+              "定理",
+              "我",
+              "不懂"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.93,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          },
+          {
+            "id": "D03",
+            "zh": "今天的作业很多。",
+            "heard": "今天的作业很多",
+            "gloss": [
+              "今天",
+              "作业",
+              "多"
+            ],
+            "display": "今天 作业 [程度] 多",
+            "expected_gloss": [
+              "今天",
+              "作业",
+              "多"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.92,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          },
+          {
+            "id": "D04",
+            "zh": "你知道函数吗？",
+            "heard": "你知道函数吗",
+            "gloss": [
+              "你",
+              "知道",
+              "函数"
+            ],
+            "display": "你 [疑问] 知道 函数",
+            "expected_gloss": [
+              "你",
+              "知道",
+              "函数"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.9,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          },
+          {
+            "id": "D05",
+            "zh": "老师讲导数的时候我没听懂。",
+            "heard": "老师讲导数的时候我没听懂",
+            "gloss": [
+              "老师",
+              "讲",
+              "导数",
+              "我",
+              "不懂"
+            ],
+            "display": "老师 讲 导数 我 [否定] 不懂",
+            "expected_gloss": [
+              "老师",
+              "讲",
+              "导数",
+              "我",
+              "不懂"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.88,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          },
+          {
+            "id": "D06",
+            "zh": "明天下午可以上课吗？",
+            "heard": "明天下午可以上课吧",
+            "gloss": [
+              "明天",
+              "下午",
+              "可以",
+              "上课"
+            ],
+            "display": "明天 下午 可以 上课",
+            "expected_gloss": [
+              "明天",
+              "下午",
+              "可以",
+              "上课"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.93,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": false,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": false
+          },
+          {
+            "id": "D07",
+            "zh": "今天讲概率和集合。",
+            "heard": "今天讲概率和几何",
+            "gloss": [
+              "今天",
+              "讲",
+              "概率"
+            ],
+            "display": "今天 讲 概率",
+            "expected_gloss": [
+              "今天",
+              "讲",
+              "概率",
+              "集合"
+            ],
+            "mode": "subtitle_only",
+            "reason": "low_confidence(0.55)",
+            "confidence": 0.55,
+            "confidence_source": "asr",
+            "word_acc": 0.75,
+            "order_ok": false,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [
+              "几何"
+            ],
+            "missing": [],
+            "word_ok": false,
+            "display_ok": false
+          },
+          {
+            "id": "D08",
+            "zh": "电阻小电流大。",
+            "heard": "电阻小电流大",
+            "gloss": [
+              "电阻",
+              "小",
+              "电流",
+              "大"
+            ],
+            "display": "电阻 小 电流 大",
+            "expected_gloss": [
+              "电阻",
+              "小",
+              "电流",
+              "大"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.91,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          },
+          {
+            "id": "D09",
+            "zh": "老师用PPT讲定理。",
+            "heard": "老师用PPT讲定理",
+            "gloss": [
+              "老师",
+              "讲",
+              "定理"
+            ],
+            "display": "老师 讲 定理",
+            "expected_gloss": [
+              "老师",
+              "讲",
+              "定理"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.94,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          },
+          {
+            "id": "D10",
+            "zh": "今天讲分子和原子。",
+            "heard": "今天讲分子和原子",
+            "gloss": [
+              "今天",
+              "讲",
+              "分子",
+              "原子"
+            ],
+            "display": "今天 讲 分子 原子",
+            "expected_gloss": [
+              "今天",
+              "讲",
+              "分子",
+              "原子"
+            ],
+            "mode": "sign",
+            "reason": null,
+            "confidence": 0.9,
+            "confidence_source": "asr",
+            "word_acc": 1.0,
+            "order_ok": true,
+            "mark_index_ok": true,
+            "fingerspell_ok": true,
+            "not_in_library": [],
+            "missing": [],
+            "word_ok": true,
+            "display_ok": true
+          }
+        ],
+        "rows_without_hotwords": [
+          {
+            "id": "D01",
+            "heard": "老师今天上课讲什么",
+            "gloss": [
+              "老师",
+              "今天",
+              "上课",
+              "讲",
+              "什么"
+            ],
+            "word_ok": true
+          },
+          {
+            "id": "D02",
+            "heard": "这个定里我不懂",
+            "gloss": [
+              "我",
+              "不懂"
+            ],
+            "word_ok": false
+          },
+          {
+            "id": "D03",
+            "heard": "今天的作业很多",
+            "gloss": [
+              "今天",
+              "作业",
+              "多"
+            ],
+            "word_ok": true
+          },
+          {
+            "id": "D04",
+            "heard": "你知道含数吗",
+            "gloss": [
+              "你",
+              "知道"
+            ],
+            "word_ok": false
+          },
+          {
+            "id": "D05",
+            "heard": "老师讲导书的时候我没听懂",
+            "gloss": [
+              "老师",
+              "讲",
+              "书",
+              "我",
+              "不懂"
+            ],
+            "word_ok": false
+          },
+          {
+            "id": "D06",
+            "heard": "明天下午可以上课吧",
+            "gloss": [
+              "明天",
+              "下午",
+              "可以",
+              "上课"
+            ],
+            "word_ok": true
+          },
+          {
+            "id": "D07",
+            "heard": "今天讲盖率和几何",
+            "gloss": [
+              "今天",
+              "讲"
+            ],
+            "word_ok": false
+          },
+          {
+            "id": "D08",
+            "heard": "店主小电流大",
+            "gloss": [
+              "小",
+              "电流",
+              "大"
+            ],
+            "word_ok": false
+          },
+          {
+            "id": "D09",
+            "heard": "老师用PPT讲定里",
+            "gloss": [
+              "老师",
+              "讲"
+            ],
+            "word_ok": false
+          },
+          {
+            "id": "D10",
+            "heard": "今天讲份子和原字",
+            "gloss": [
+              "今天",
+              "讲"
+            ],
+            "word_ok": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "低置信度只上字幕 + 代理置信度",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "signed": 9,
+        "subtitle_only": [
+          {
+            "id": "U7",
+            "reason": "low_confidence(0.55)",
+            "confidence": 0.55,
+            "text": "今天讲概率和几何"
+          }
+        ],
+        "proxy": {
+          "sources": [
+            "lexical"
+          ],
+          "subtitle_only": [
+            {
+              "id": "U7",
+              "confidence": 0.4286,
+              "not_in_library": [
+                "盖率几何"
+              ]
+            },
+            {
+              "id": "U10",
+              "confidence": 0.4286,
+              "not_in_library": [
+                "份子原字"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "中间结果预取（且不叫 LLM）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "prefetches": 22,
+        "partials": 22,
+        "llm_calls": 10,
+        "finals": 10,
+        "coverage": []
+      }
+    },
+    {
+      "name": "ASR 卡住时的超时降级",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "degraded": [
+          {
+            "type": "degraded",
+            "id": "U1",
+            "reason": "asr_timeout",
+            "detail": "说完话 3000ms 还没出 final（上限 3000ms）",
+            "text": "老师今天",
+            "mode": "subtitle_only"
+          }
+        ],
+        "final_mode": "subtitle_only"
+      }
+    },
+    {
+      "name": "延迟预算（含 ASR 慢到 3.5s 时的降级）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "stages_max_ms": {
+          "asr_ms": 360.0,
+          "gloss_ms": 0.072,
+          "lookup_ms": 0.002,
+          "total_ms": 560.055
+        },
+        "budget_ms": {
+          "asr_ms": 400,
+          "gloss_ms": 300,
+          "lookup_ms": 50,
+          "render_ms": 200,
+          "total_ms": 2000
+        },
+        "slow_case": {
+          "mode": "subtitle_only",
+          "reason": "asr_slow(3500ms)",
+          "total_ms": 3700.061
+        }
+      }
+    },
+    {
+      "name": "前后端同一张动作库表",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "motion_words": 116,
+        "index": "/Users/yuhan/Documents/CatPaw/voxsign/voxsign-web/public/motions/index.json",
+        "eval_sentences": 42
+      }
+    },
+    {
+      "name": "真 WebSocket 往返（uvicorn + /ws/session）",
+      "passed": true,
+      "problems": [],
+      "info": {
+        "health": {
+          "ok": true,
+          "requested_engine": "replay",
+          "funasr_installed": false,
+          "effective_engine": "replay",
+          "placeholder": true,
+          "hotword_count": 20,
+          "motion_words": 116,
+          "terms": 20,
+          "term_overrides": 0,
+          "pregen_cache_entries": 4,
+          "motion_index": "/Users/yuhan/Documents/CatPaw/voxsign/voxsign-web/public/motions/index.json",
+          "ws": "/ws/session"
+        },
+        "script": {
+          "name": "M4 现场演示 10 句（含 7 句术语句）",
+          "utterances": 10,
+          "cors": "*"
+        },
+        "counts": {
+          "partial": 22,
+          "prefetch": 22,
+          "final": 10,
+          "latency": 10,
+          "end": 1
+        },
+        "finals": [
+          {
+            "id": "U1",
+            "mode": "sign",
+            "gloss": [
+              "老师",
+              "今天",
+              "上课",
+              "讲",
+              "什么"
+            ],
+            "total_ms": 520.048
+          },
+          {
+            "id": "U2",
+            "mode": "sign",
+            "gloss": [
+              "定理",
+              "我",
+              "不懂"
+            ],
+            "total_ms": 500.0
+          },
+          {
+            "id": "U3",
+            "mode": "sign",
+            "gloss": [
+              "今天",
+              "作业",
+              "多"
+            ],
+            "total_ms": 500.062
+          },
+          {
+            "id": "U4",
+            "mode": "sign",
+            "gloss": [
+              "你",
+              "知道",
+              "函数"
+            ],
+            "total_ms": 490.052
+          },
+          {
+            "id": "U5",
+            "mode": "sign",
+            "gloss": [
+              "老师",
+              "讲",
+              "导数",
+              "我",
+              "不懂"
+            ],
+            "total_ms": 560.059
+          },
+          {
+            "id": "U6",
+            "mode": "sign",
+            "gloss": [
+              "明天",
+              "下午",
+              "可以",
+              "上课"
+            ],
+            "total_ms": 530.049
+          },
+          {
+            "id": "U7",
+            "mode": "subtitle_only",
+            "gloss": [
+              "今天",
+              "讲",
+              "概率"
+            ],
+            "total_ms": 540.139
+          },
+          {
+            "id": "U8",
+            "mode": "sign",
+            "gloss": [
+              "电阻",
+              "小",
+              "电流",
+              "大"
+            ],
+            "total_ms": 500.043
+          },
+          {
+            "id": "U9",
+            "mode": "sign",
+            "gloss": [
+              "老师",
+              "讲",
+              "定理"
+            ],
+            "total_ms": 520.07
+          },
+          {
+            "id": "U10",
+            "mode": "sign",
+            "gloss": [
+              "今天",
+              "讲",
+              "分子",
+              "原子"
+            ],
+            "total_ms": 530.053
+          }
+        ],
+        "end_summary": {
+          "utterances": 10,
+          "signed": 9,
+          "subtitle_only": 1,
+          "cached": 1,
+          "max_total_ms": 560.059,
+          "all_within_budget": true,
+          "words_missing_from_library": [],
+          "cache": {
+            "enabled": true,
+            "entries": 4,
+            "lookups": 10,
+            "hits": 1,
+            "keys": [
+              "今天讲函数和方程",
+              "作业写在黑板上",
+              "大家好",
+              "这个定理我不懂"
+            ]
+          }
+        },
+        "probes": {
+          "probe_not_json": "error",
+          "probe_unknown": "error",
+          "probe_double_hello": "error",
+          "probe_ping": "pong"
+        }
+      }
+    }
+  ]
+}

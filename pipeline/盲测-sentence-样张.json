@@ -1,0 +1,149 @@
+{
+  "tool": "VoxSign M6 句子盲测",
+  "kind": "sentence",
+  "generated_at": "2026-10-28T20:40:00",
+  "procedure": "被测者完全不懂手语、也没参与开发；不给任何提示；每句可重播；被测者写下自己看懂的意思，判定人再与标准 gloss 对照打分（对/错二值）。",
+  "clips": [],
+  "items": [
+    {
+      "id": 1,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 2,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 3,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 4,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 5,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 6,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 7,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 8,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 9,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 10,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 11,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 12,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 13,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 14,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 15,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 16,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 17,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 18,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 19,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    },
+    {
+      "id": 20,
+      "text": "",
+      "truth_gloss": "",
+      "guess": "",
+      "correct": false
+    }
+  ]
+}
